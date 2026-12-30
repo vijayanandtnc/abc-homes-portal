@@ -1,0 +1,15 @@
+{
+  "name": "abc-homes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "npm run test:drift && APP_URL=http://127.0.0.1:4173/index.html npx playwright test --reporter=list",
+    "test:contracts": "npm run test:drift && APP_URL=http://127.0.0.1:4173/index.html npx playwright test abc-homes-contracts --reporter=list",
+    "test:extended": "npm run test:drift && APP_URL=http://127.0.0.1:4173/index.html npx playwright test abc-homes-extended --reporter=list",
+    "test:smoke": "node scripts/verify-apps-script.mjs",
+    "test:drift": "node scripts/check-testid-drift.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
