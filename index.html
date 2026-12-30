@@ -249,7 +249,6 @@
     }
     .gallery-thumbs img.active { border-color: var(--teal); opacity: 1; }
 
-
     .media-preview-strip {
       display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;
     }
@@ -545,12 +544,13 @@
         </div>
       </div>
       <div class="alert-warn" style="margin-top:12px;">
-        <strong>Overwrite Guard:</strong> <em>Pull Snapshot</em> loads from the Sheet safely. <em>Sync Local → Sheet</em> replaces Sheet tabs with local data and now requires confirmation.
+        <strong>Overwrite Guard:</strong> <em>Pull Snapshot</em> loads from the Sheet safely. <em>Sync Local → Sheet</em> replaces Sheet tabs with local data and requires confirmation.
       </div>
       <div class="row" style="margin-top:10px;">
         <button onclick="saveSheetConfig()">Save &amp; Connect</button>
         <button class="ghost" onclick="pullFromSheet()">Pull Snapshot</button>
         <button class="ghost" onclick="syncAllToSheet()">Sync Local → Sheet</button>
+        <button class="ghost" onclick="resetSheetOverride()">Reset to Default URL</button>
       </div>
     </div>
   </div>
@@ -573,7 +573,7 @@
         <div class="grid-2">
           <div><label>Brand / Advisory Tagline</label><input id="brBrand" value="ABC HOMES · HANDPICKED" oninput="renderBrochurePreview()" /></div>
           <div><label>Customer Quote / Testimonial</label><input id="brQuote" value="Their transparency, structured process, and legal diligence made our Mumbai home search effortless." oninput="renderBrochurePreview()" /></div>
-          <div><label>Quote Attribution</label><input id="brAuthor" value="Srabani & Shoumitra · Verified Buyer" oninput="renderBrochurePreview()" /></div>
+          <div><label>Quote Attribution</label><input id="brAuthor" value="Srabani &amp; Shoumitra · Verified Buyer" oninput="renderBrochurePreview()" /></div>
           <div><label>Connectivity (comma-sep: Place@km)</label><input id="brConn" value="Airport@6.2 km, Metro / Rail@1.8 km, Kokilaben Hospital@1.6 km, International School@1.2 km" oninput="renderBrochurePreview()" /></div>
           <div><label>Clubhouse One-Time (₹)</label><input id="brClub" type="number" value="472000" oninput="renderBrochurePreview()" /></div>
           <div><label>Monthly Maintenance (₹)</label><input id="brMaint" type="number" value="20029" oninput="renderBrochurePreview()" /></div>
@@ -601,7 +601,7 @@
         <div><label>Preferred Localities (comma-separated)</label><input id="bcLocations" /></div>
         <div><label>Preferred Facings (comma-separated)</label><input id="bcFacings" /></div>
       </div>
-            <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-3" style="margin-top:10px;">
         <div>
           <label>Buyer Nationality / Residency</label>
           <select id="bcNationality">
@@ -665,6 +665,8 @@
   <script>
     const STORAGE_KEY = 'abc_homes_portal_v4';
     const CFG_KEY = 'abc_homes_cfg_v4';
+    // Replace YOUR_DEPLOYED_ID below with your published Google Apps Script Web App deployment ID:
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1FuivacNTqobtzazil2KuaRZD74MHYMwnWWrwQ87ZVxIPGQp94ddtc5eGnWsjjZsF/exec';
 
     const DEFAULT_AGE_MATRIX = {
       '0-5':   { mode: 'multiplier', value: 1.08 },
@@ -787,6 +789,15 @@
       auditLog: []
     };
 
+    function isValidExecUrl(url) {
+      return typeof url === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url.trim());
+    }
+    function getEffectiveScriptUrl(savedCfg) {
+      const custom = (savedCfg?.scriptUrl || '').trim();
+      if (custom) return custom;
+      return isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '';
+    }
+
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -802,7 +813,15 @@
       } catch (e) { return structuredClone(DEFAULT_DATA); }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderKpis(); }
-    function loadCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function loadCfg() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {};
+        const effectiveUrl = getEffectiveScriptUrl(parsed);
+        return Object.assign({}, parsed, { scriptUrl: effectiveUrl });
+      } catch (e) {
+        return { scriptUrl: isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '' };
+      }
+    }
 
     let state = loadState();
     let cfg = loadCfg();
@@ -849,15 +868,17 @@
     function formatINR(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
 
     function syncPayloadToSheet(action, payloadObj) {
-      if (!cfg.scriptUrl) return;
-      fetch(cfg.scriptUrl, {
+      const url = getEffectiveScriptUrl(cfg);
+      if (!url) return;
+      fetch(url, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(Object.assign({ action }, payloadObj || {}))
       }).catch(() => {});
     }
     function syncAllToSheet(forceOverwrite = false) {
-      if (!cfg.scriptUrl) return toast('Connect a Google Sheet /exec URL first.');
+      const url = getEffectiveScriptUrl(cfg);
+      if (!url) return toast('Connect a Google Sheet /exec URL first.');
       if (!forceOverwrite) {
         const listingCount = state.listings.length;
         const ok = confirm(
@@ -877,9 +898,13 @@
       });
       toast('Synced local snapshot to Google Sheet.');
     }
-    function pullFromSheet() {
-      if (!cfg.scriptUrl) return toast('Connect a Google Sheet /exec URL first.');
-      fetch(cfg.scriptUrl + '?action=snapshot')
+    function pullFromSheet(silent = false) {
+      const url = getEffectiveScriptUrl(cfg);
+      if (!url) {
+        if (!silent) toast('Connect a Google Sheet /exec URL first.');
+        return;
+      }
+      fetch(url + '?action=snapshot')
         .then(r => r.json())
         .then(res => {
           if (!res?.ok) throw new Error('Snapshot failed');
@@ -889,20 +914,33 @@
           if (res.customers?.length) state.customers = res.customers;
           if (res.inquiries) state.inquiries = res.inquiries;
           if (res.auditLog) state.auditLog = res.auditLog;
-          saveState(); render(); toast('Pulled latest snapshot from Google Sheet.');
+          saveState(); render();
+          if (!silent) toast('Pulled latest snapshot from Google Sheet.');
         })
-        .catch(() => toast('Could not pull snapshot (verify Web App access).'));
+        .catch(() => {
+          if (!silent) toast('Could not pull snapshot (verify Web App access).');
+        });
     }
     function openSheetModal() {
-      document.getElementById('cfgScriptUrl').value = cfg.scriptUrl || '';
+      document.getElementById('cfgScriptUrl').value = getEffectiveScriptUrl(cfg);
       document.getElementById('cfgPin').value = cfg.pin || '1234';
       document.getElementById('sheetModal').classList.add('open');
     }
     function saveSheetConfig() {
-      cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+      const entered = document.getElementById('cfgScriptUrl').value.trim();
+      cfg.scriptUrl = entered;
       cfg.pin = (document.getElementById('cfgPin').value || '1234').trim();
-      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      localStorage.setItem(CFG_KEY, JSON.stringify({ scriptUrl: entered, pin: cfg.pin }));
+      cfg = loadCfg();
       closeModal('sheetModal'); renderHeaderKpis(); toast('Sheet configuration saved.');
+      if (getEffectiveScriptUrl(cfg)) pullFromSheet(true);
+    }
+    function resetSheetOverride() {
+      cfg.scriptUrl = isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '';
+      localStorage.setItem(CFG_KEY, JSON.stringify({ scriptUrl: '', pin: cfg.pin || '1234' }));
+      document.getElementById('cfgScriptUrl').value = cfg.scriptUrl;
+      renderHeaderKpis();
+      toast(cfg.scriptUrl ? 'Reset to hardcoded default /exec URL.' : 'Cleared override (set DEFAULT_SCRIPT_URL in index.html).');
     }
 
     function openValuationModal() {
@@ -1098,7 +1136,8 @@
 
     function renderHeaderKpis() {
       const el = document.getElementById('syncStatus');
-      if (cfg.scriptUrl) { el.textContent = 'Sheet Linked'; el.className = 'pill ok'; }
+      const url = getEffectiveScriptUrl(cfg);
+      if (url) { el.textContent = 'Sheet Linked'; el.className = 'pill ok'; }
       else { el.textContent = 'Local Mode'; el.className = 'pill warn'; }
       document.getElementById('kpiListings').textContent = state.listings.length;
       document.getElementById('kpiPending').textContent = state.submissions.filter(s => s.status !== 'approved' && s.status !== 'rejected').length;
@@ -1721,7 +1760,7 @@
                   <div class="row" style="margin-top:auto;">
                     <button class="ghost small" onclick="openLightbox('${lst.id}')">Media &amp; Vastu</button>
                     <button class="ghost small" onclick="openCostSheetModal(${lst.priceCr})">Cost Sheet</button>
-                <button class="gold small" onclick="openBrochureModal('${lst.id}')">Brochure</button>
+                    <button class="gold small" onclick="openBrochureModal('${lst.id}')">Brochure</button>
                     <button class="small" onclick="openInquiryModal('${lst.id}')">Inquire</button>
                     <button class="chip ${isComp?'active':''}" onclick="toggleCompare('${lst.id}')">${isComp?'Comparing':'Compare'}</button>
                   </div>
@@ -2080,7 +2119,6 @@
       toast('Exported mandates CSV.');
     }
 
-
     function toggleNewListingTxFields() {
       const isRent = document.getElementById('newTxType')?.value === 'rent';
       document.getElementById('newPriceWrap').style.display = isRent ? 'none' : '';
@@ -2098,6 +2136,9 @@
 
     window.addEventListener('hashchange', render);
     render();
+    if (getEffectiveScriptUrl(cfg)) {
+      pullFromSheet(true);
+    }
   </script>
 </body>
 </html>
