@@ -14,6 +14,109 @@
     #compareBar { display: none; position: sticky; bottom: 12px; background: #111; color: #fff; padding: 12px; border-radius: 8px; margin-top: 16px; }
     #compareBar.show { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   </style>
+<style id="abc-homes-style">
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #0f4c81;
+    --primary-hover: #0c3d68;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #b91c1c;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 20px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+  header, nav, .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  h1, h2, h3 {
+    margin: 0 0 12px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.25rem; }
+  p { margin: 6px 0; color: var(--muted); }
+  section, article, main > div, [data-testid*="card"], [data-testid*="listing"], .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  button, input, select, textarea {
+    font: inherit;
+    font-size: 0.92rem;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(15, 76, 129, 0.22);
+    border-color: var(--primary);
+  }
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    margin: 2px 4px 2px 0;
+  }
+  button:hover {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  button[data-testid*="unlock"],
+  button[data-testid*="save"],
+  button[data-testid*="download"],
+  button[data-testid*="connect"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  button[data-testid*="unlock"]:hover,
+  button[data-testid*="save"]:hover,
+  button[data-testid*="download"]:hover,
+  button[data-testid*="connect"]:hover {
+    background: var(--primary-hover);
+  }
+  button[data-testid*="remove"],
+  button[data-testid*="delete"] {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-right: 6px;
+    color: var(--text);
+  }
+  @media (max-width: 640px) {
+    body { padding: 16px 12px 40px; }
+    input, button { width: auto; max-width: 100%; }
+  }
+</style>
 </head>
 <body>
   <header class="row">
