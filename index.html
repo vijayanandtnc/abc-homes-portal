@@ -9,321 +9,78 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0c1f33;
-      --navy-2: #16334f;
-      --teal: #0e8a7d;
-      --teal-dark: #0a685e;
-      --gold: #c69c53;
-      --bg: #f5f7f9;
-      --card: #ffffff;
-      --text: #112031;
-      --muted: #5a6b7d;
-      --border: #e1e8ef;
-      --ok: #15803d;
-      --warn: #b45309;
-      --err: #b91c1c;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(12, 31, 51, 0.06);
+      --navy: #0c1f33; --navy-2: #16334f; --teal: #0e8a7d; --teal-dark: #0a685e;
+      --gold: #c69c53; --bg: #f5f7f9; --card: #ffffff; --text: #112031;
+      --muted: #5a6b7d; --border: #e1e8ef; --ok: #15803d; --warn: #b45309;
+      --err: #b91c1c; --radius: 14px; --shadow: 0 8px 24px rgba(12, 31, 51, 0.06);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+    body { margin: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.01em; }
     .num-tab { font-variant-numeric: tabular-nums; }
-
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(12, 31, 51, 0.96);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 12px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    header.topbar { position: sticky; top: 0; z-index: 40; background: rgba(12, 31, 51, 0.96); backdrop-filter: blur(10px); color: #fff; padding: 12px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      color: #fff;
-      font-weight: 800;
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-    }
+    .brand-badge { background: linear-gradient(135deg, var(--teal), var(--gold)); color: #fff; font-weight: 800; padding: 7px 11px; border-radius: 9px; font-size: 13px; letter-spacing: 0.06em; }
     .brand-title { font-size: 16px; font-weight: 700; }
     .brand-sub { font-size: 12px; color: #cbd5e1; }
     .nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-
-    button, .btn {
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--teal);
-      color: #fff;
-      transition: 0.16s ease;
-      font-family: inherit;
-    }
+    button, .btn { border: 1px solid transparent; border-radius: 9px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--teal); color: #fff; transition: 0.16s ease; font-family: inherit; }
     button:hover { transform: translateY(-1px); filter: brightness(1.05); }
     button.secondary { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
     button.ghost { background: #fff; color: var(--navy); border-color: var(--border); }
     button.gold { background: var(--gold); color: #fff; }
     button.danger { background: var(--err); color: #fff; }
     button.small { padding: 5px 10px; font-size: 12px; }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #eef2f6;
-      color: var(--navy);
-    }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eef2f6; color: var(--navy); }
     .pill.ok { background: #dcfce7; color: var(--ok); }
     .pill.warn { background: #fef3c7; color: var(--warn); }
     .pill.teal { background: #ccfbf1; color: var(--teal-dark); }
-
+    .pill.gold { background: #fef3c7; color: #92400e; }
     .container { max-width: 1280px; margin: 0 auto; padding: 22px; }
-    .hero {
-      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 58%, var(--teal-dark) 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 26px;
-      margin-bottom: 18px;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
+    .hero { background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 58%, var(--teal-dark) 100%); color: #fff; border-radius: 18px; padding: 26px; margin-bottom: 18px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.08); }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .kpi {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 12px;
-      padding: 13px;
-    }
+    .kpi { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 13px; }
     .kpi .num { font-size: 23px; font-weight: 800; }
     .kpi .lbl { font-size: 12px; color: #dbeafe; }
-
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn { background: #fff; color: var(--navy); border: 1px solid var(--border); }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; }
-
-    .listing-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      transition: 0.18s ease;
-    }
-    .listing-card:hover { border-color: #b7c7d6; box-shadow: 0 12px 28px rgba(12,31,51,0.09); }
+    .listing-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: 0.18s ease; }
     .listing-media { position: relative; height: 196px; background: #e6ecf2; overflow: hidden; }
     .listing-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-badges {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      display: flex;
-      gap: 6px;
-    }
-    .media-badge {
-      background: rgba(12, 31, 51, 0.82);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-    }
+    .media-badges { position: absolute; bottom: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .media-badge { background: rgba(12, 31, 51, 0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px); }
     .listing-body { padding: 15px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .price { font-size: 19px; font-weight: 800; color: var(--navy); }
     .muted { color: var(--muted); font-size: 13px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .row-between { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-
     label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 13px;
-      font-family: inherit;
-      background: #fff;
-    }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px; font-family: inherit; background: #fff; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { background: #f8fafc; color: var(--navy); font-weight: 700; }
-
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; cursor: pointer; }
     .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-
-    .compare-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 14px 36px rgba(12,31,51,0.35);
-      display: none;
-      align-items: center;
-      gap: 12px;
-      z-index: 55;
-      border: 1px solid rgba(255,255,255,0.16);
-    }
+    .compare-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; box-shadow: 0 14px 36px rgba(12,31,51,0.35); display: none; align-items: center; gap: 12px; z-index: 55; border: 1px solid rgba(255,255,255,0.16); }
     .compare-bar.show { display: flex; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 23, 38, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(12, 23, 38, 0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 860px;
-      max-height: 92vh;
-      overflow: auto;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.32);
-    }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 860px; max-height: 92vh; overflow: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.32); }
     .tiles-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
     .tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
     .tile .t-lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .tile .t-val { font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 2px; }
-
-    .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 10px; }
-    .gallery-thumbs img {
-      width: 84px; height: 58px; object-fit: cover; border-radius: 8px;
-      border: 2px solid transparent; cursor: pointer; opacity: 0.7;
-    }
-    .gallery-thumbs img.active { border-color: var(--teal); opacity: 1; }
-
-    .media-preview-strip {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;
-    }
-    .media-thumb {
-      position: relative; width: 76px; height: 58px; border-radius: 8px; overflow: hidden;
-      border: 1px solid var(--border); background: #f8fafc;
-    }
-    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-thumb button {
-      position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; padding: 0;
-      border-radius: 50%; border: none; background: rgba(0,0,0,0.72); color: #fff; font-size: 11px; line-height: 18px; cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 72px;
-      right: 18px;
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: 0.2s ease;
-      pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 72px; right: 18px; background: var(--navy); color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 100; opacity: 0; transform: translateY(8px); transition: 0.2s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    .alert-warn {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    body.printing-brochure header.topbar,
-    body.printing-brochure .hero,
-    body.printing-brochure .container,
-    body.printing-brochure .compare-bar,
-    body.printing-brochure .toast,
-    body.printing-brochure #valuationModal,
-    body.printing-brochure #costSheetModal,
-    body.printing-brochure #lightboxModal,
-    body.printing-brochure #compareModal,
-    body.printing-brochure #pitchModal,
-    body.printing-brochure #inquiryModal,
-    body.printing-brochure #sheetModal,
-    body.printing-brochure #brokerClientModal { display: none !important; }
-    body.printing-brochure #brochureModal {
-      display: block !important; position: static !important; background: #fff !important; padding: 0 !important;
-    }
-    body.printing-brochure #brochureModal .modal {
-      max-width: 100% !important; max-height: none !important; box-shadow: none !important; padding: 0 !important;
-    }
-    .br-page {
-      border-radius: 16px; padding: 28px; min-height: 520px;
-      border: 1px solid var(--border); background: #fff; page-break-after: always; break-after: page;
-    }
-    .br-page:last-child { page-break-after: auto; break-after: auto; }
-    @media print {
-      header.topbar, .hero, .tabs, .compare-bar, .toast, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; }
-    }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-      .tiles-3 { grid-template-columns: 1fr; }
-    }
+    .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .br-page { border-radius: 16px; padding: 28px; min-height: 520px; border: 1px solid var(--border); background: #fff; page-break-after: always; break-after: page; }
+    @media print { header.topbar, .hero, .tabs, .compare-bar, .toast, .no-print { display: none !important; } }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .tiles-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -340,180 +97,129 @@
       <button class="secondary small" onclick="navigate('#/broker')">Broker Portal</button>
       <button class="secondary small" onclick="navigate('#/client/c1')">Client View</button>
       <button class="secondary small" onclick="navigate('#/sell')">Seller / Builder Intake</button>
-      <button class="small" onclick="openValuationModal()">Free Valuation</button>
-      <button class="gold small" onclick="openCostSheetModal()">All-In Cost Sheet</button>
-      <button class="ghost small" onclick="openSheetModal()">Connect Sheet</button>
+      <button class="small" data-testid="open-valuation-btn" onclick="openValuationModal()">Free Valuation</button>
+      <button class="gold small" data-testid="open-cost-sheet-btn" onclick="openCostSheetModal()">All-In Cost Sheet</button>
+      <button class="ghost small" data-testid="connect-sheet-btn" onclick="openSheetModal()">Connect Sheet</button>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div>
-        <h1 style="margin:0 0 7px; font-size:26px;">Mumbai Residential Inventory, Age-Aware Valuations &amp; Deal Rooms</h1>
+        <h1 style="margin:0 0 7px; font-size:26px;">Mumbai Residential Inventory, Jodi Mandates &amp; Deal Rooms</h1>
         <p style="margin:0; color:#e2e8f0; font-size:14px;">
-          Curated mandates with Vastu &amp; floor-plan previews, all-in Mumbai cost sheets, duplicate/co-broke conflict guards, and live Google Sheets sync.
+          Curated single &amp; Jodi mandates, Vastu &amp; floor-plan previews, all-in Mumbai cost sheets, and live Google Sheets sync.
         </p>
       </div>
       <div class="kpi-grid num-tab">
-        <div class="kpi"><div class="num" id="kpiListings">0</div><div class="lbl">Active Mandates</div></div>
-        <div class="kpi"><div class="num" id="kpiPending">0</div><div class="lbl">Pending Queue</div></div>
+        <div class="kpi"><div class="num" id="kpiListings" data-testid="kpi-listings">0</div><div class="lbl">Active Mandates</div></div>
+        <div class="kpi"><div class="num" id="kpiPending" data-testid="kpi-pending">0</div><div class="lbl">Pending Queue</div></div>
         <div class="kpi"><div class="num" id="kpiInquiries">0</div><div class="lbl">Client Inquiries</div></div>
       </div>
     </section>
-
     <div id="appRoot"></div>
   </main>
 
-  <!-- Compare Drawer Bar -->
-  <div id="compareBar" class="compare-bar no-print">
-    <span id="compareCount" style="font-size:13px; font-weight:700;">0 selected</span>
-    <button class="small" onclick="openCompareModal()">Compare Side-by-Side</button>
-    <button class="small gold" onclick="openPitchDeckModal()">Pitch Deck View</button>
-    <button class="secondary small" onclick="clearCompare()">Clear</button>
+  <div id="compareBar" class="compare-bar no-print" data-testid="compare-bar">
+    <span id="compareCount" data-testid="compare-count" style="font-size:13px; font-weight:700;">0 selected</span>
+    <button class="small" data-testid="compare-side-by-side" onclick="openCompareModal()">Compare Side-by-Side</button>
+    <button class="small gold" data-testid="pitch-deck-btn" onclick="openPitchDeckModal()">Pitch Deck View</button>
+    <button class="secondary small" data-testid="compare-clear-btn" onclick="clearCompare()">Clear</button>
   </div>
 
-  <!-- Valuation Modal -->
-  <div id="valuationModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('valuationModal')">
+  <!-- Modals -->
+  <div id="valuationModal" class="modal-backdrop" data-testid="valuation-modal" onclick="if(event.target===this)closeModal('valuationModal')">
     <div class="modal">
       <div class="row-between" style="margin-bottom:12px;">
         <h2 style="margin:0; font-size:20px;">Free Instant Valuation Calculator</h2>
-        <button class="ghost small" onclick="closeModal('valuationModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('valuationModal')">Close</button>
       </div>
       <div class="grid-2">
-        <div>
-          <label>Locality</label>
-          <select id="valLocation" onchange="computeValuation()"></select>
-        </div>
-        <div>
-          <label>Building Age (Years)</label>
-          <input type="number" id="valAge" value="8" min="0" max="120" oninput="computeValuation()" />
-        </div>
-        <div>
-          <label>Area (sq.ft.)</label>
-          <input type="number" id="valArea" value="1100" min="200" max="20000" step="10" oninput="computeValuation()" />
-        </div>
-        <div>
-          <label>Area Basis</label>
-          <select id="valAreaType" onchange="computeValuation()">
-            <option value="carpet">Carpet Area</option>
-            <option value="builtup">Built-up Area (+15%)</option>
-          </select>
-        </div>
-        <div>
-          <label>Floor Band</label>
-          <select id="valFloor" onchange="computeValuation()">
-            <option value="low">Low Floor (1–5)</option>
-            <option value="mid" selected>Mid Floor (6–18)</option>
-            <option value="high">High Floor (19+)</option>
-          </select>
-        </div>
-        <div>
-          <label>Facing</label>
-          <select id="valFacing" onchange="computeValuation()">
-            <option value="East">East (+3%)</option>
-            <option value="North">North (+2%)</option>
-            <option value="Sea View">Sea View (+12%)</option>
-            <option value="Garden">Garden (+5%)</option>
-            <option value="West">West (0%)</option>
-          </select>
-        </div>
+        <div><label>Locality</label><select id="valLocation" onchange="computeValuation()"></select></div>
+        <div><label>Building Age (Years)</label><input type="number" id="valAge" data-testid="val-age" value="8" min="0" max="120" oninput="computeValuation()" /></div>
+        <div><label>Area (sq.ft.)</label><input type="number" id="valArea" value="1100" min="200" max="20000" step="10" oninput="computeValuation()" /></div>
+        <div><label>Area Basis</label><select id="valAreaType" data-testid="val-area-type" onchange="computeValuation()"><option value="carpet">Carpet Area</option><option value="builtup">Built-up Area (+15%)</option></select></div>
+        <div><label>Floor Band</label><select id="valFloor" onchange="computeValuation()"><option value="low">Low Floor (1–5)</option><option value="mid" selected>Mid Floor (6–18)</option><option value="high">High Floor (19+)</option></select></div>
+        <div><label>Facing</label><select id="valFacing" onchange="computeValuation()"><option value="East">East (+3%)</option><option value="North">North (+2%)</option><option value="Sea View">Sea View (+12%)</option><option value="Garden">Garden (+5%)</option><option value="West">West (0%)</option></select></div>
       </div>
-
       <div class="tiles-3 num-tab">
         <div class="tile"><div class="t-lbl">Base Rate</div><div class="t-val" id="valBaseRate">—</div></div>
-        <div class="tile"><div class="t-lbl">Age Band Rule</div><div class="t-val" id="valAgeRule">—</div></div>
+        <div class="tile"><div class="t-lbl">Age Band Rule</div><div class="t-val" id="valAgeRule" data-testid="val-age-rule">—</div></div>
         <div class="tile"><div class="t-lbl">Effective Rate</div><div class="t-val" id="valEffRate">—</div></div>
       </div>
-
       <div class="card" style="background:#f0fdfa; border-color:#99f6e4; margin-bottom:0;">
-        <div class="muted">Estimated Market Value Range (incl. Floor &amp; Facing)</div>
+        <div class="muted">Estimated Market Value Range</div>
         <div id="valEstimateRange" class="num-tab" style="font-size:24px; font-weight:800; color:var(--navy); margin:4px 0;">—</div>
         <div id="valBreakdownText" class="muted"></div>
       </div>
     </div>
   </div>
 
-  <!-- All-In Mumbai Cost Sheet Modal -->
-  <div id="costSheetModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('costSheetModal')">
+  <div id="costSheetModal" class="modal-backdrop" data-testid="cost-sheet-modal" onclick="if(event.target===this)closeModal('costSheetModal')">
     <div class="modal">
       <div class="row-between" style="margin-bottom:12px;">
         <h2 style="margin:0; font-size:20px;">All-In Mumbai Cost Sheet &amp; EMI</h2>
-        <button class="ghost small" onclick="closeModal('costSheetModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('costSheetModal')">Close</button>
       </div>
       <div class="grid-2">
         <div><label>Agreement Value (₹ Cr)</label><input id="csPrice" type="number" step="0.1" value="6.5" oninput="computeCostSheet()" /></div>
-        <div>
-          <label>Property Type</label>
-          <select id="csType" onchange="computeCostSheet()">
-            <option value="resale">Resale / Ready OC (0% GST)</option>
-            <option value="uc">Under-Construction (5% GST)</option>
-          </select>
-        </div>
+        <div><label>Property Type</label><select id="csType" data-testid="cs-type" onchange="computeCostSheet()"><option value="resale">Resale / Ready OC (0% GST)</option><option value="uc">Under-Construction (5% GST)</option></select></div>
         <div><label>Stamp Duty (%)</label><input id="csStamp" type="number" step="0.5" value="6" oninput="computeCostSheet()" /></div>
         <div><label>Brokerage (%)</label><input id="csBrok" type="number" step="0.25" value="2" oninput="computeCostSheet()" /></div>
-        <div><label>Loan LTV (%)</label><input id="csLtv" type="number" step="5" value="70" oninput="computeCostSheet()" /></div>
-        <div><label>Interest Rate (% p.a.) &amp; Tenure (yrs)</label>
-          <div class="row">
-            <input id="csRate" type="number" step="0.1" value="8.6" oninput="computeCostSheet()" style="flex:1;" />
-            <input id="csYears" type="number" value="20" oninput="computeCostSheet()" style="width:90px;" />
-          </div>
-        </div>
+        <div><label>Loan LTV (%)</label><input id="csLtv" data-testid="cs-ltv" type="number" step="5" value="70" oninput="computeCostSheet()" /></div>
+        <div><label>Interest Rate (% p.a.) &amp; Tenure (yrs)</label><div class="row"><input id="csRate" type="number" step="0.1" value="8.6" oninput="computeCostSheet()" style="flex:1;" /><input id="csYears" type="number" value="20" oninput="computeCostSheet()" style="width:90px;" /></div></div>
       </div>
       <div class="tiles-3 num-tab">
         <div class="tile"><div class="t-lbl">All-In Cash Outlay</div><div class="t-val" id="csTotal">—</div></div>
         <div class="tile"><div class="t-lbl">Est. Downpayment</div><div class="t-val" id="csDown">—</div></div>
-        <div class="tile"><div class="t-lbl">Monthly EMI</div><div class="t-val" id="csEmi">—</div></div>
+        <div class="tile"><div class="t-lbl">Monthly EMI</div><div class="t-val" id="csEmi" data-testid="cs-emi">—</div></div>
       </div>
       <div id="csLines" class="muted num-tab"></div>
     </div>
   </div>
 
-  <!-- Media Lightbox + Vastu + Floor Plan Modal -->
-  <div id="lightboxModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('lightboxModal')">
+  <div id="lightboxModal" class="modal-backdrop" data-testid="lightbox-modal" onclick="if(event.target===this)closeModal('lightboxModal')">
     <div class="modal">
       <div class="row-between" style="margin-bottom:10px;">
         <h3 id="lbTitle" style="margin:0;">Property Media</h3>
         <div class="row no-print">
           <button class="ghost small" onclick="stepGallery(-1)">← Prev</button>
           <button class="ghost small" onclick="stepGallery(1)">Next →</button>
-          <button class="ghost small" onclick="closeModal('lightboxModal')">Close</button>
+          <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('lightboxModal')">Close</button>
         </div>
       </div>
       <div id="lbContent"></div>
     </div>
   </div>
 
-  <!-- Compare Modal -->
-  <div id="compareModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('compareModal')">
+  <div id="compareModal" class="modal-backdrop" data-testid="compare-modal" onclick="if(event.target===this)closeModal('compareModal')">
     <div class="modal" style="max-width:980px;">
       <div class="row-between" style="margin-bottom:12px;">
         <h2 style="margin:0;">Side-by-Side Property Comparison</h2>
-        <button class="ghost small" onclick="closeModal('compareModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('compareModal')">Close</button>
       </div>
       <div id="compareBody" style="overflow:auto;"></div>
     </div>
   </div>
 
-  <!-- Pitch Deck Modal -->
-  <div id="pitchModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('pitchModal')">
+  <div id="pitchModal" class="modal-backdrop" data-testid="pitch-modal" onclick="if(event.target===this)closeModal('pitchModal')">
     <div class="modal" style="max-width:920px;">
       <div class="row-between" style="margin-bottom:12px;">
         <h2 style="margin:0;">ABC Homes — Client Pitch Shortlist</h2>
         <div class="row no-print">
           <button class="small" onclick="window.print()">Print / Save PDF</button>
-          <button class="ghost small" onclick="closeModal('pitchModal')">Close</button>
+          <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('pitchModal')">Close</button>
         </div>
       </div>
-      <div id="pitchBody"></div>
+      <div id="pitchBody" data-testid="pitch-body"></div>
     </div>
   </div>
 
-  <!-- Inquiry / Viewing Modal -->
   <div id="inquiryModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('inquiryModal')">
     <div class="modal" style="max-width:540px;">
       <div class="row-between" style="margin-bottom:10px;">
         <h3 id="inqTitle" style="margin:0;">Request Viewing / Offer</h3>
-        <button class="ghost small" onclick="closeModal('inquiryModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('inquiryModal')">Close</button>
       </div>
       <input type="hidden" id="inqListingId" />
       <div class="grid-2">
@@ -526,69 +232,50 @@
     </div>
   </div>
 
-  <!-- Sheet Connect Modal -->
   <div id="sheetModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('sheetModal')">
     <div class="modal">
       <div class="row-between" style="margin-bottom:10px;">
         <h3 style="margin:0;">Connect Google Sheet (Apps Script Backend)</h3>
-        <button class="ghost small" onclick="closeModal('sheetModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('sheetModal')">Close</button>
       </div>
       <div class="grid-2">
-        <div>
-          <label>Apps Script Web App URL (/exec)</label>
-          <input id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <div>
-          <label>Broker PIN (UI Gate)</label>
-          <input id="cfgPin" placeholder="1234" />
-        </div>
+        <div><label>Apps Script Web App URL (/exec)</label><input id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+        <div><label>Broker PIN (UI Gate)</label><input id="cfgPin" data-testid="cfg-pin-input" placeholder="1234" /></div>
       </div>
-      <div class="alert-warn" style="margin-top:12px;">
-        <strong>Overwrite Guard:</strong> <em>Pull Snapshot</em> loads from the Sheet safely. <em>Sync Local → Sheet</em> replaces Sheet tabs with local data and requires confirmation.
-      </div>
+      <div class="alert-warn" style="margin-top:12px;"><strong>Overwrite Guard:</strong> <em>Pull Snapshot</em> loads from the Sheet safely. <em>Sync Local → Sheet</em> backs up and overwrites tabs after confirmation.</div>
       <div class="row" style="margin-top:10px;">
-        <button onclick="saveSheetConfig()">Save &amp; Connect</button>
-        <button class="ghost" onclick="pullFromSheet()">Pull Snapshot</button>
+        <button data-testid="save-connect-btn" onclick="saveSheetConfig()">Save &amp; Connect</button>
+        <button class="ghost" data-testid="pull-snapshot-btn" onclick="pullFromSheet()">Pull Snapshot</button>
         <button class="ghost" onclick="syncAllToSheet()">Sync Local → Sheet</button>
-        <button class="ghost" onclick="resetSheetOverride()">Reset to Default URL</button>
       </div>
     </div>
   </div>
 
-  <!-- Editorial Brochure Generator Modal -->
   <div id="brochureModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('brochureModal')">
     <div class="modal" style="max-width:960px;">
       <div class="row-between no-print" style="margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0; font-size:20px;">Editorial Home Brochure</h2>
-          <div class="muted">Multi-page deck with customer trust quote, deal roadmap, connectivity, amenities, room schedule &amp; transparent pricing</div>
-        </div>
+        <h2 style="margin:0; font-size:20px;">Editorial Home Brochure</h2>
         <div class="row">
-          <button class="small" onclick="printBrochure()">Print / Save PDF</button>
-          <button class="ghost small" onclick="downloadBrochureHtml()">Download HTML</button>
-          <button class="ghost small" onclick="closeModal('brochureModal')">Close</button>
+          <button class="small" onclick="window.print()">Print / Save PDF</button>
+          <button class="ghost small" data-testid="download-html" onclick="downloadBrochureHtml()">Download HTML</button>
+          <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('brochureModal')">Close</button>
         </div>
       </div>
-      <div id="brochureEditorBar" class="card no-print" style="padding:12px; margin-bottom:14px; background:#f8fafc;">
+      <div class="card no-print" style="padding:12px; margin-bottom:14px; background:#f8fafc;">
         <div class="grid-2">
-          <div><label>Brand / Advisory Tagline</label><input id="brBrand" value="ABC HOMES · HANDPICKED" oninput="renderBrochurePreview()" /></div>
-          <div><label>Customer Quote / Testimonial</label><input id="brQuote" value="Their transparency, structured process, and legal diligence made our Mumbai home search effortless." oninput="renderBrochurePreview()" /></div>
-          <div><label>Quote Attribution</label><input id="brAuthor" value="Srabani &amp; Shoumitra · Verified Buyer" oninput="renderBrochurePreview()" /></div>
-          <div><label>Connectivity (comma-sep: Place@km)</label><input id="brConn" value="Airport@6.2 km, Metro / Rail@1.8 km, Kokilaben Hospital@1.6 km, International School@1.2 km" oninput="renderBrochurePreview()" /></div>
-          <div><label>Clubhouse One-Time (₹)</label><input id="brClub" type="number" value="472000" oninput="renderBrochurePreview()" /></div>
-          <div><label>Monthly Maintenance (₹)</label><input id="brMaint" type="number" value="20029" oninput="renderBrochurePreview()" /></div>
+          <div><label>Brand Tagline</label><input id="brBrand" value="ABC HOMES · HANDPICKED" oninput="renderBrochurePreview()" /></div>
+          <div><label>Customer Quote</label><input id="brQuote" data-testid="br-quote" value="Transparency and diligence made our Mumbai search effortless." oninput="renderBrochurePreview()" /></div>
         </div>
       </div>
-      <div id="brochureCanvas" style="display:flex; flex-direction:column; gap:18px;"></div>
+      <div id="brochureCanvas" data-testid="brochure-canvas" style="display:flex; flex-direction:column; gap:18px;"></div>
     </div>
   </div>
 
-  <!-- Broker Client Editor Modal -->
   <div id="brokerClientModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('brokerClientModal')">
-    <div class="modal" style="max-width:640px;">
+    <div class="modal" style="max-width:680px;">
       <div class="row-between" style="margin-bottom:10px;">
         <h3 style="margin:0;">Add / Edit Buyer Profile</h3>
-        <button class="ghost small" onclick="closeModal('brokerClientModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('brokerClientModal')">Close</button>
       </div>
       <input type="hidden" id="bcId" />
       <div class="grid-2">
@@ -596,65 +283,54 @@
         <div><label>Max Budget (₹ Cr)</label><input id="bcBudget" type="number" step="0.25" /></div>
         <div><label>Phone / WhatsApp</label><input id="bcPhone" /></div>
         <div><label>Email</label><input id="bcEmail" /></div>
-        <div><label>Minimum BHK</label><input id="bcMinBhk" type="number" min="1" max="7" /></div>
+        <div><label>Minimum BHK</label><input id="bcMinBhk" type="number" min="1" max="8" /></div>
         <div><label>Minimum Carpet Area (sq.ft.)</label><input id="bcMinCarpet" type="number" step="50" /></div>
         <div><label>Preferred Localities (comma-separated)</label><input id="bcLocations" /></div>
         <div><label>Preferred Facings (comma-separated)</label><input id="bcFacings" /></div>
+        <div>
+          <label>Jodi Preference</label>
+          <select id="bcJodiPref">
+            <option value="Open to Jodi">Open to Jodi</option>
+            <option value="Jodi Only">Jodi Only</option>
+            <option value="Exclude Jodi">Exclude Jodi</option>
+          </select>
+        </div>
+        <div><label>Preferred Jodi Configs (comma-separated)</label><input id="bcJodiConfigs" placeholder="2+2 BHK, 3+3 BHK" /></div>
       </div>
       <div class="grid-3" style="margin-top:10px;">
-        <div>
-          <label>Buyer Nationality / Residency</label>
-          <select id="bcNationality">
-            <option value="India Resident">India Resident</option>
-            <option value="NRI">NRI</option>
-            <option value="OCI">OCI</option>
-            <option value="PIO">PIO</option>
-            <option value="Foreign National">Foreign National</option>
-          </select>
-        </div>
-        <div><label>Cheque / Banking Share (%)</label><input id="bcChequePct" type="number" min="0" max="100" oninput="syncBrokerFundingSplit('cheque')" /></div>
-        <div><label>Cash Share (%)</label><input id="bcCashPct" type="number" min="0" max="100" oninput="syncBrokerFundingSplit('cash')" /></div>
+        <div><label>Nationality</label><select id="bcNationality"><option>India Resident</option><option>NRI</option><option>OCI</option><option>PIO</option><option>Foreign National</option></select></div>
+        <div><label>Cheque Share (%)</label><input id="bcChequePct" type="number" min="0" max="100" oninput="syncFundingSplit('cheque','bc')" /></div>
+        <div><label>Cash Share (%)</label><input id="bcCashPct" type="number" min="0" max="100" oninput="syncFundingSplit('cash','bc')" /></div>
       </div>
       <div class="grid-2" style="margin-top:10px;">
-        <div>
-          <label>Planning to Take a Home Loan?</label>
-          <select id="bcLoanPlanning">
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-            <option value="Undecided">Undecided</option>
-          </select>
-        </div>
-        <div><label>Brief Notes</label><input id="bcNotes" /></div>
+        <div><label>Home Loan</label><select id="bcLoanPlanning"><option>Yes</option><option>No</option><option>Undecided</option></select></div>
+        <div><label>Notes</label><input id="bcNotes" /></div>
       </div>
       <div class="row-between" style="margin-top:14px;">
-        <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
-          <input type="checkbox" id="bcOcOnly" style="width:auto;" /> Require Ready OC only
-        </label>
+        <div class="row">
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="bcOcOnly" style="width:auto;" /> Ready OC only</label>
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="bcJodiCombined" style="width:auto;" /> Pre-combined Jodi only</label>
+        </div>
         <button onclick="saveBrokerClientEditor()">Save Buyer Profile</button>
       </div>
     </div>
   </div>
 
-  <!-- WhatsApp Import Modal -->
   <div id="waModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('waModal')">
     <div class="modal" style="max-width:720px;">
       <div class="row-between" style="margin-bottom:10px;">
         <h2 style="margin:0; font-size:20px;">Import WhatsApp Listings</h2>
-        <button class="ghost small" onclick="closeModal('waModal')">Close</button>
+        <button class="ghost small" data-testid="modal-close-btn" onclick="closeModal('waModal')">Close</button>
       </div>
       <div class="row" style="margin-bottom:10px;">
         <button type="button" class="ghost small" onclick="loadWaSamples()">Load Samples</button>
         <button type="button" class="ghost small" onclick="parseWaInput()">Parse Preview</button>
       </div>
-      <textarea id="waRawInput" rows="6" style="width:100%; font-family:monospace; font-size:12px;" placeholder="Paste one or more WhatsApp listing messages..."></textarea>
+      <textarea id="waRawInput" rows="6" style="font-family:monospace; font-size:12px;"></textarea>
       <div id="waPreviewWrap" style="margin-top:12px; display:none; overflow:auto;">
-        <table>
-          <thead><tr><th>Title</th><th>Locality</th><th>Area</th><th>Price</th><th>Facing / Vastu</th></tr></thead>
-          <tbody id="waPreviewBody"></tbody>
-        </table>
+        <table><thead><tr><th>Title</th><th>Type</th><th>Locality</th><th>Area</th><th>Price</th></tr></thead><tbody id="waPreviewBody"></tbody></table>
       </div>
       <div class="row" style="justify-content:flex-end; margin-top:12px;">
-        <button type="button" class="ghost" onclick="closeModal('waModal')">Cancel</button>
         <button type="button" onclick="confirmWaImport()">Import to Mandates</button>
       </div>
     </div>
@@ -665,16 +341,13 @@
   <script>
     const STORAGE_KEY = 'abc_homes_portal_v4';
     const CFG_KEY = 'abc_homes_cfg_v4';
-    // Replace YOUR_DEPLOYED_ID below with your published Google Apps Script Web App deployment ID:
     const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1FuivacNTqobtzazil2KuaRZD74MHYMwnWWrwQ87ZVxIPGQp94ddtc5eGnWsjjZsF/exec';
-
     const DEFAULT_AGE_MATRIX = {
-      '0-5':   { mode: 'multiplier', value: 1.08 },
-      '6-15':  { mode: 'multiplier', value: 1.00 },
+      '0-5': { mode: 'multiplier', value: 1.08 },
+      '6-15': { mode: 'multiplier', value: 1.00 },
       '16-25': { mode: 'multiplier', value: 0.92 },
-      '25+':   { mode: 'multiplier', value: 0.85 }
+      '25+': { mode: 'multiplier', value: 0.85 }
     };
-
     const VASTU_NOTES = {
       'Sea View': 'West/SW sea-facing breeze; verify master bedroom SW & kitchen SE.',
       'East': 'Morning sun & Vastu-favoured entrance; strong natural light.',
@@ -682,931 +355,168 @@
       'Garden': 'Calm green buffer; check main door orientation.',
       'West': 'Evening sun exposure; suited for high-glass or recessed decks.'
     };
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
     function normalizeLocality(loc) {
       const baseRate = Number(loc.baseRate || loc.ratePerSqft || 28000);
       const src = loc.ageMatrix || {};
       const ageMatrix = {};
-      ['0-5', '6-15', '16-25', '25+'].forEach(band => {
+      ['0-5','6-15','16-25','25+'].forEach(band => {
         const b = src[band] || DEFAULT_AGE_MATRIX[band];
-        ageMatrix[band] = {
-          mode: b.mode === 'override' ? 'override' : 'multiplier',
-          value: Number(b.value != null ? b.value : DEFAULT_AGE_MATRIX[band].value)
-        };
+        ageMatrix[band] = { mode: b.mode === 'override' ? 'override' : 'multiplier', value: Number(b.value ?? DEFAULT_AGE_MATRIX[band].value) };
       });
-      return Object.assign({}, loc, {
-        baseRate,
-        metro: loc.metro || 'Western Line / Metro 2B',
-        commute: loc.commute || '15–25 min to BKC / Coastal Rd',
-        ageMatrix
-      });
+      return Object.assign({}, loc, { baseRate, metro: loc.metro || 'Western Line / Metro 2B', commute: loc.commute || '15–25 min', ageMatrix });
     }
 
     const DEFAULT_DATA = {
+      associations: {
+        jodiMatchingMode: 'flexible',
+        jodiConfigs: ['2+2 BHK', '2+3 BHK', '3+3 BHK', '4+4 BHK', 'Custom'],
+        jodiBonusScore: 8
+      },
       locations: [
-        normalizeLocality({
-          id: 'loc_bandra_w', name: 'Bandra West', zone: 'Western Suburbs', baseRate: 48000,
-          metro: 'Bandra Station / Coastal Rd', commute: '12 min to Bandra-Worli Sea Link',
-          ageMatrix: { '0-5':{mode:'multiplier',value:1.08}, '6-15':{mode:'multiplier',value:1.00}, '16-25':{mode:'multiplier',value:0.94}, '25+':{mode:'multiplier',value:0.90} }
-        }),
-        normalizeLocality({
-          id: 'loc_goregaon_w', name: 'Goregaon West', zone: 'Western Suburbs', baseRate: 26500,
-          metro: 'Metro Line 2A / Goregaon', commute: '22 min to Mindspace & WEH',
-          ageMatrix: { '0-5':{mode:'multiplier',value:1.05}, '6-15':{mode:'multiplier',value:1.00}, '16-25':{mode:'multiplier',value:0.90}, '25+':{mode:'multiplier',value:0.82} }
-        }),
-        normalizeLocality({
-          id: 'loc_worli', name: 'Worli', zone: 'Island City', baseRate: 58000,
-          metro: 'Aqua Line Worli / Coastal Rd', commute: '10 min to Lower Parel & BKC',
-          ageMatrix: { '0-5':{mode:'multiplier',value:1.10}, '6-15':{mode:'multiplier',value:1.00}, '16-25':{mode:'multiplier',value:0.93}, '25+':{mode:'multiplier',value:0.88} }
-        })
+        normalizeLocality({ id: 'loc_bandra_w', name: 'Bandra West', zone: 'Western Suburbs', baseRate: 48000, metro: 'Bandra Station / Coastal Rd', commute: '12 min to Sea Link' }),
+        normalizeLocality({ id: 'loc_goregaon_w', name: 'Goregaon West', zone: 'Western Suburbs', baseRate: 26500, metro: 'Metro Line 2A', commute: '22 min to Mindspace' }),
+        normalizeLocality({ id: 'loc_worli', name: 'Worli', zone: 'Island City', baseRate: 58000, metro: 'Aqua Line Worli', commute: '10 min to BKC' })
       ],
       listings: [
         {
           id: 'lst_1', transactionType: 'buy', title: 'Pali Hill Sea-Breeze 3BHK', location: 'Bandra West', bhk: 3, area: 1420,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
           age: 7, floor: 14, facing: 'Sea View', priceCr: 8.4, brokeragePct: 2, ocReady: true,
           reraId: 'P51800001234', mandateExpiry: '2027-06-30', cobrokePct: 1, parking: 2,
-          photos: [
-            'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=75',
-            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'
-          ],
-          floorPlanUrl: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=65',
-          videoUrl: '', status: 'active'
+          photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_jodi_1', transactionType: 'buy', title: 'Altamount Combined Jodi 3+3 BHK', location: 'Worli', bhk: 6, area: 3450,
+          isJodi: true, jodiConfig: '3+3 BHK', jodiStatus: 'Combined', combinedCarpetArea: 3450,
+          age: 4, floor: 24, facing: 'Sea View', priceCr: 22.5, brokeragePct: 2, ocReady: true,
+          reraId: 'P51900007777', mandateExpiry: '2027-08-31', cobrokePct: 1, parking: 4,
+          photos: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         },
         {
           id: 'lst_2', transactionType: 'buy', title: 'Oshiwara Link Deck 2BHK', location: 'Goregaon West', bhk: 2, area: 860,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
           age: 4, floor: 19, facing: 'East', priceCr: 2.85, brokeragePct: 2, ocReady: true,
           reraId: 'P51800005678', mandateExpiry: '2027-04-15', cobrokePct: 0, parking: 1,
-          photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'],
-          floorPlanUrl: '', videoUrl: '', status: 'active'
-        },
-        {
-          id: 'lst_3', transactionType: 'buy', title: 'Worli Sea-Face Residence 4BHK', location: 'Worli', bhk: 4, area: 2350,
-          age: 3, floor: 32, facing: 'Sea View', priceCr: 15.6, brokeragePct: 2, ocReady: true,
-          reraId: 'P51900009911', mandateExpiry: '2027-09-01', cobrokePct: 1, parking: 3,
-          photos: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75'],
-          floorPlanUrl: '', videoUrl: '', status: 'active'
+          photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         },
         {
           id: 'lst_rent_1', transactionType: 'rent', title: 'Carter Road Sea-Deck 3BHK (Rental)', location: 'Bandra West', bhk: 3, area: 1380,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
           age: 5, floor: 11, facing: 'Sea View', priceCr: 0, monthlyRent: 285000, depositMonths: 4, leaseTermMonths: 11, furnishing: 'Semi-Furnished',
-          brokeragePct: 1, ocReady: true, reraId: '', mandateExpiry: '2027-06-30', cobrokePct: 0.5, parking: 2,
-          photos: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1100&q=75'],
-          floorPlanUrl: '', videoUrl: '', status: 'active'
+          brokeragePct: 1, ocReady: true, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         }
       ],
-      submissions: [],
-      inquiries: [],
+      submissions: [], inquiries: [],
       customers: [
         {
-          id: 'c1',
-          name: 'Aarav Mehta',
-          phone: '+91 98201 55410',
-          email: 'aarav.mehta@example.com',
-          budgetCr: 12.0,
-          minBhk: 3,
-          minCarpet: 1200,
-          ocOnly: true,
-          locations: ['Bandra West', 'Worli'],
-          facings: ['Sea View', 'East'],
-          notes: 'Prefers high-floor sea breeze, 2+ covered parkings, Vastu-compliant main door.',
-          intent: 'buy', maxMonthlyRent: 250000, nationality: 'India Resident', chequePct: 80, cashPct: 20, loanPlanning: 'Yes'
-        },
-        {
-          id: 'c2',
-          name: 'Neha Kulkarni',
-          phone: '+91 98190 22198',
-          email: 'neha.k@example.com',
-          budgetCr: 5.5,
-          minBhk: 2,
-          minCarpet: 800,
-          ocOnly: false,
-          locations: ['Goregaon West', 'Bandra West'],
-          facings: ['East', 'Garden'],
-          notes: 'Close to Metro & Western Express Highway; flexible on ready-OC vs near-possession.',
-          intent: 'rent', maxMonthlyRent: 180000, nationality: 'NRI', chequePct: 90, cashPct: 10, loanPlanning: 'No'
+          id: 'c1', name: 'Aarav Mehta', phone: '+91 98201 55410', email: 'aarav.mehta@example.com',
+          budgetCr: 25.0, minBhk: 3, minCarpet: 1200, ocOnly: true,
+          jodiPreference: 'Open to Jodi', jodiPreferredConfigs: ['2+2 BHK', '3+3 BHK'], jodiRequireCombined: false,
+          locations: ['Bandra West', 'Worli'], facings: ['Sea View', 'East'],
+          notes: 'Open to single or Jodi mandates.', intent: 'buy', maxMonthlyRent: 250000, nationality: 'India Resident', chequePct: 80, cashPct: 20, loanPlanning: 'Yes'
         }
       ],
       auditLog: []
     };
-
-    function isValidExecUrl(url) {
-      return typeof url === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url.trim());
-    }
-    function getEffectiveScriptUrl(savedCfg) {
-      const custom = (savedCfg?.scriptUrl || '').trim();
-      if (custom) return custom;
-      return isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '';
-    }
 
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (!raw) return structuredClone(DEFAULT_DATA);
         return {
+          associations: Object.assign({}, DEFAULT_DATA.associations, raw.associations || {}),
           locations: (raw.locations || DEFAULT_DATA.locations).map(normalizeLocality),
-          listings: (raw.listings || []).map(l => Object.assign({ transactionType: l.transactionType || (Number(l.monthlyRent || 0) > 0 && !Number(l.priceCr || 0) ? 'rent' : 'buy'), photos: l.photo ? [l.photo] : [] }, l)),
+          listings: raw.listings || DEFAULT_DATA.listings,
           submissions: raw.submissions || [],
           inquiries: raw.inquiries || [],
-          customers: raw.customers || DEFAULT_DATA.customers,
+          customers: raw.customers?.length ? raw.customers : DEFAULT_DATA.customers,
           auditLog: raw.auditLog || []
         };
-      } catch (e) { return structuredClone(DEFAULT_DATA); }
+      } catch { return structuredClone(DEFAULT_DATA); }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderKpis(); }
     function loadCfg() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {};
-        const effectiveUrl = getEffectiveScriptUrl(parsed);
-        return Object.assign({}, parsed, { scriptUrl: effectiveUrl });
-      } catch (e) {
-        return { scriptUrl: isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '' };
-      }
+        const p = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {};
+        return Object.assign({}, p, { scriptUrl: (p.scriptUrl || DEFAULT_SCRIPT_URL).trim() });
+      } catch { return { scriptUrl: DEFAULT_SCRIPT_URL, pin: '1234' }; }
     }
 
-    let state = loadState();
-    let cfg = loadCfg();
-    let brokerUnlocked = false;
-    let activeBrokerTab = 'showcase';
-    let selectedMatrixLocId = state.locations[0]?.id || '';
-    let activeClientId = 'c1';
-    let editingClientId = null;
-    let clientFacings = new Set(['Sea View', 'East']);
-    let filterMaxCr = 25;
-    let filterMaxRent = 500000;
-    let clientIntent = 'buy';
-    let brokerTxFilter = 'ALL';
-    let filterOcOnly = false;
-    let filterLoc = 'ALL';
-    let compareIds = new Set();
-    let lbListing = null;
-    let lbIdx = 0;
+    let state = loadState(), cfg = loadCfg(), brokerUnlocked = false, activeBrokerTab = 'showcase';
+    let selectedMatrixLocId = state.locations[0]?.id || '', activeClientId = 'c1';
+    let clientFacings = new Set(['Sea View', 'East']), filterMaxCr = 25;
+    let clientIntent = 'buy', filterJodi = 'ALL', brokerTxFilter = 'ALL', filterOcOnly = false, filterLoc = 'ALL';
+    let compareIds = new Set(), lbListing = null, lbIdx = 0, activeBrochureListing = null, waDraft = [];
 
     function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600);
     }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function navigate(hash) { location.hash = hash; render(); }
-
-    function getAgeBand(age) {
-      const a = Math.max(0, Number(age) || 0);
-      if (a <= 5) return '0-5';
-      if (a <= 15) return '6-15';
-      if (a <= 25) return '16-25';
-      return '25+';
-    }
+    function getAgeBand(age) { const a = Math.max(0, Number(age) || 0); return a <= 5 ? '0-5' : a <= 15 ? '6-15' : a <= 25 ? '16-25' : '25+'; }
     function getAgeBandRate(loc, age) {
-      const norm = normalizeLocality(loc || {});
-      const band = getAgeBand(age);
-      const rule = norm.ageMatrix[band] || DEFAULT_AGE_MATRIX[band];
+      const norm = normalizeLocality(loc || {}), band = getAgeBand(age), rule = norm.ageMatrix[band];
       const rate = rule.mode === 'override' ? Number(rule.value || norm.baseRate) : Number(norm.baseRate) * Number(rule.value || 1);
       return { band, rule, rate, baseRate: norm.baseRate };
     }
     function formatINR(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
 
     function syncPayloadToSheet(action, payloadObj) {
-      const url = getEffectiveScriptUrl(cfg);
-      if (!url) return;
-      fetch(url, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ action }, payloadObj || {}))
-      }).catch(() => {});
+      if (!cfg.scriptUrl) return;
+      fetch(cfg.scriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, payloadObj || {})) }).catch(() => {});
     }
     function syncAllToSheet(forceOverwrite = false) {
-      const url = getEffectiveScriptUrl(cfg);
-      if (!url) return toast('Connect a Google Sheet /exec URL first.');
-      if (!forceOverwrite) {
-        const listingCount = state.listings.length;
-        const ok = confirm(
-          `Overwrite Google Sheet tabs with local data?\n\n` +
-          `Local snapshot: ${listingCount} listing(s), ${state.submissions.length} submission(s), ${state.customers.length} buyer profile(s).\n` +
-          `Tip: Click Cancel and use "Pull Snapshot" first if the Sheet already has newer records.`
-        );
-        if (!ok) {
-          toast('Sync cancelled. Pull Snapshot first to merge/inspect Sheet data.');
-          return;
-        }
-      }
+      if (!cfg.scriptUrl) return toast('Connect a Google Sheet /exec URL first.');
+      if (!forceOverwrite && !confirm('Overwrite Google Sheet tabs with local snapshot (backups will be created)?')) return;
       syncPayloadToSheet('syncAll', {
-        confirmOverwrite: true,
-        listings: state.listings, submissions: state.submissions,
-        locations: state.locations, customers: state.customers, inquiries: state.inquiries
+        confirmOverwrite: true, associations: state.associations, listings: state.listings,
+        submissions: state.submissions, locations: state.locations, customers: state.customers, inquiries: state.inquiries
       });
       toast('Synced local snapshot to Google Sheet.');
     }
     function pullFromSheet(silent = false) {
-      const url = getEffectiveScriptUrl(cfg);
-      if (!url) {
-        if (!silent) toast('Connect a Google Sheet /exec URL first.');
-        return;
-      }
-      fetch(url + '?action=snapshot')
-        .then(r => r.json())
-        .then(res => {
-          if (!res?.ok) throw new Error('Snapshot failed');
-          if (res.locations?.length) state.locations = res.locations.map(normalizeLocality);
-          if (res.listings) state.listings = res.listings;
-          if (res.submissions) state.submissions = res.submissions;
-          if (res.customers?.length) state.customers = res.customers;
-          if (res.inquiries) state.inquiries = res.inquiries;
-          if (res.auditLog) state.auditLog = res.auditLog;
-          saveState(); render();
-          if (!silent) toast('Pulled latest snapshot from Google Sheet.');
-        })
-        .catch(() => {
-          if (!silent) toast('Could not pull snapshot (verify Web App access).');
-        });
+      if (!cfg.scriptUrl) return !silent && toast('Connect a Google Sheet /exec URL first.');
+      fetch(cfg.scriptUrl + '?action=snapshot').then(r => r.json()).then(res => {
+        if (!res?.ok) throw new Error();
+        if (res.associations?.[0]) state.associations = Object.assign({}, state.associations, res.associations[0]);
+        if (res.locations?.length) state.locations = res.locations.map(normalizeLocality);
+        if (res.listings) state.listings = res.listings;
+        if (res.submissions) state.submissions = res.submissions;
+        if (res.customers?.length) state.customers = res.customers;
+        if (res.inquiries) state.inquiries = res.inquiries;
+        if (res.auditLog) state.auditLog = res.auditLog;
+        saveState(); render();
+        if (!silent) toast('Pulled latest snapshot from Google Sheet.');
+      }).catch(() => { if (!silent) toast('Could not pull snapshot.'); });
     }
     function openSheetModal() {
-      document.getElementById('cfgScriptUrl').value = getEffectiveScriptUrl(cfg);
+      document.getElementById('cfgScriptUrl').value = cfg.scriptUrl || '';
       document.getElementById('cfgPin').value = cfg.pin || '1234';
       document.getElementById('sheetModal').classList.add('open');
     }
     function saveSheetConfig() {
-      const entered = document.getElementById('cfgScriptUrl').value.trim();
-      cfg.scriptUrl = entered;
+      cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
       cfg.pin = (document.getElementById('cfgPin').value || '1234').trim();
-      localStorage.setItem(CFG_KEY, JSON.stringify({ scriptUrl: entered, pin: cfg.pin }));
-      cfg = loadCfg();
+      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
       closeModal('sheetModal'); renderHeaderKpis(); toast('Sheet configuration saved.');
-      if (getEffectiveScriptUrl(cfg)) pullFromSheet(true);
-    }
-    function resetSheetOverride() {
-      cfg.scriptUrl = isValidExecUrl(DEFAULT_SCRIPT_URL) ? DEFAULT_SCRIPT_URL : '';
-      localStorage.setItem(CFG_KEY, JSON.stringify({ scriptUrl: '', pin: cfg.pin || '1234' }));
-      document.getElementById('cfgScriptUrl').value = cfg.scriptUrl;
-      renderHeaderKpis();
-      toast(cfg.scriptUrl ? 'Reset to hardcoded default /exec URL.' : 'Cleared override (set DEFAULT_SCRIPT_URL in index.html).');
     }
 
-    function openValuationModal() {
-      const sel = document.getElementById('valLocation');
-      sel.innerHTML = state.locations.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
-      if (selectedMatrixLocId && state.locations.some(l => l.id === selectedMatrixLocId)) sel.value = selectedMatrixLocId;
-      computeValuation();
-      document.getElementById('valuationModal').classList.add('open');
-    }
-    function computeValuation() {
-      const loc = normalizeLocality(state.locations.find(l => l.id === document.getElementById('valLocation').value) || state.locations[0] || {});
-      const age = Number(document.getElementById('valAge').value || 0);
-      const areaRaw = Number(document.getElementById('valArea').value || 0);
-      const area = document.getElementById('valAreaType').value === 'builtup' ? areaRaw * 1.15 : areaRaw;
-      const floor = document.getElementById('valFloor').value;
-      const facing = document.getElementById('valFacing').value;
-      const info = getAgeBandRate(loc, age);
-      const floorAdj = floor === 'high' ? 1.06 : floor === 'low' ? 0.96 : 1.0;
-      const facingMap = { 'Sea View': 1.12, 'Garden': 1.05, 'East': 1.03, 'North': 1.02, 'West': 1.0 };
-      const facingAdj = facingMap[facing] || 1.0;
-      const effRate = info.rate * floorAdj * facingAdj;
-      const est = area * effRate;
-      document.getElementById('valBaseRate').textContent = formatINR(info.baseRate) + '/sf';
-      document.getElementById('valAgeRule').textContent = info.rule.mode === 'override' ? `${info.band} yrs · ${formatINR(info.rule.value)}/sf` : `${info.band} yrs · ${Number(info.rule.value).toFixed(2)}×`;
-      document.getElementById('valEffRate').textContent = formatINR(effRate) + '/sf';
-      document.getElementById('valEstimateRange').textContent = `₹${((est*0.94)/1e7).toFixed(2)} Cr – ₹${((est*1.06)/1e7).toFixed(2)} Cr`;
-      document.getElementById('valBreakdownText').textContent = `${loc.name} · ${loc.metro} · Effective area ${Math.round(area).toLocaleString('en-IN')} sq.ft.`;
-    }
-
-    function openCostSheetModal(priceCr) {
-      if (priceCr) document.getElementById('csPrice').value = Number(priceCr).toFixed(2);
-      computeCostSheet();
-      document.getElementById('costSheetModal').classList.add('open');
-    }
-    function computeCostSheet() {
-      const price = Number(document.getElementById('csPrice').value || 0);
-      const gst = document.getElementById('csType').value === 'uc' ? 0.05 : 0;
-      const stamp = Number(document.getElementById('csStamp').value || 6) / 100;
-      const brok = Number(document.getElementById('csBrok').value || 2) / 100;
-      const ltv = Number(document.getElementById('csLtv').value || 70) / 100;
-      const rateM = Number(document.getElementById('csRate').value || 8.6) / 1200;
-      const n = Number(document.getElementById('csYears').value || 20) * 12;
-
-      const reg = 0.003;
-      const corpusCr = 0.08;
-      const allInCr = price * (1 + gst + stamp + reg + brok) + corpusCr;
-      const loanCr = price * ltv;
-      const downCr = Math.max(0, allInCr - loanCr);
-      const emi = rateM > 0 ? (loanCr * 1e7 * rateM * Math.pow(1 + rateM, n)) / (Math.pow(1 + rateM, n) - 1) : 0;
-
-      document.getElementById('csTotal').textContent = `₹${allInCr.toFixed(2)} Cr`;
-      document.getElementById('csDown').textContent = `₹${downCr.toFixed(2)} Cr`;
-      document.getElementById('csEmi').textContent = formatINR(emi) + '/mo';
-      document.getElementById('csLines').textContent = `Stamp+Reg: ₹${(price*(stamp+reg)).toFixed(2)} Cr · GST: ₹${(price*gst).toFixed(2)} Cr · Brokerage: ₹${(price*brok).toFixed(2)} Cr · Corpus/Society est.: ₹${corpusCr.toFixed(2)} Cr`;
-    }
-
-    function buildVideoEmbed(url) {
-      if (!url) return '';
-      const u = url.trim();
-      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      if (yt) return `<iframe width="100%" height="360" src="https://www.youtube.com/embed/${yt[1]}" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>`;
-      const vm = u.match(/vimeo\.com\/(\d+)/);
-      if (vm) return `<iframe width="100%" height="360" src="https://player.vimeo.com/video/${vm[1]}" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>`;
-      if (/iframe\.mediadelivery\.net|cloudflarestream\.com/.test(u)) return `<iframe width="100%" height="360" src="${u}" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>`;
-      if (/\.mp4(\?|$)/i.test(u)) return `<video controls width="100%" style="max-height:380px; border-radius:10px;"><source src="${u}" type="video/mp4"></video>`;
-      return `<p class="muted">External video: <a href="${u}" target="_blank" rel="noopener">${u}</a></p>`;
-    }
-
-    function openLightbox(listingId) {
-      const lst = state.listings.find(x => x.id === listingId);
-      if (!lst) return;
-      lbListing = lst;
-      lbIdx = 0;
-      renderLightbox();
-      document.getElementById('lightboxModal').classList.add('open');
-    }
-    function stepGallery(delta) {
-      if (!lbListing) return;
-      const imgs = lbListing.photos || [];
-      if (!imgs.length) return;
-      lbIdx = (lbIdx + delta + imgs.length) % imgs.length;
-      renderLightbox();
-    }
-    function renderLightbox() {
-      const lst = lbListing;
-      const imgs = lst.photos?.length ? lst.photos : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=60'];
-      const loc = state.locations.find(l => l.name === lst.location);
-      document.getElementById('lbTitle').textContent = `${lst.title} · ${lst.location}`;
-      document.getElementById('lbContent').innerHTML = `
-        <img src="${imgs[lbIdx]}" alt="${lst.title}" style="width:100%; max-height:390px; object-fit:cover; border-radius:12px; margin-bottom:8px;" />
-        <div class="gallery-thumbs">
-          ${imgs.map((src, i) => `<img src="${src}" class="${i===lbIdx?'active':''}" onclick="lbIdx=${i};renderLightbox()" />`).join('')}
-        </div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div class="tile"><div class="t-lbl">Vastu &amp; Orientation</div><div class="muted">${lst.facing} · ${VASTU_NOTES[lst.facing] || ''}</div></div>
-          <div class="tile"><div class="t-lbl">Micro-Market &amp; RERA</div><div class="muted">${loc?.metro || ''} · ${loc?.commute || ''} · RERA: ${lst.reraId || 'On Request'}</div></div>
-        </div>
-        ${lst.floorPlanUrl ? `<div class="tile" style="margin-bottom:10px;"><div class="t-lbl">Floor Plan</div><img src="${lst.floorPlanUrl}" style="width:100%; max-height:240px; object-fit:contain; border-radius:8px;" /></div>` : ''}
-        ${buildVideoEmbed(lst.videoUrl)}
-      `;
-    }
-
-    function toggleCompare(id) {
-      if (compareIds.has(id)) compareIds.delete(id);
-      else {
-        if (compareIds.size >= 3) return toast('Compare up to 3 properties at once.');
-        compareIds.add(id);
+    function matchesJodiPreference(lst, cust) {
+      const pref = cust.jodiPreference || 'Open to Jodi';
+      const isJodi = !!lst.isJodi;
+      if (pref === 'Jodi Only' && !isJodi) return false;
+      if (pref === 'Exclude Jodi' && isJodi) return false;
+      if (isJodi && cust.jodiRequireCombined && (lst.jodiStatus || '').toLowerCase() !== 'combined') return false;
+      if (pref === 'Jodi Only' && Array.isArray(cust.jodiPreferredConfigs) && cust.jodiPreferredConfigs.length) {
+        const allowed = cust.jodiPreferredConfigs.map(s => s.toLowerCase());
+        if (lst.jodiConfig && !allowed.includes(lst.jodiConfig.toLowerCase())) return false;
       }
-      renderCompareBar();
-      render();
-    }
-    function clearCompare() { compareIds.clear(); renderCompareBar(); render(); }
-    function renderCompareBar() {
-      const bar = document.getElementById('compareBar');
-      bar.classList.toggle('show', compareIds.size > 0);
-      document.getElementById('compareCount').textContent = `${compareIds.size} selected`;
-    }
-    function openCompareModal() {
-      const items = state.listings.filter(l => compareIds.has(l.id));
-      if (!items.length) return;
-      document.getElementById('compareBody').innerHTML = `
-        <table class="num-tab">
-          <thead><tr><th>Metric</th>${items.map(i => `<th>${i.title}</th>`).join('')}</tr></thead>
-          <tbody>
-            <tr><td>Locality</td>${items.map(i => `<td>${i.location}</td>`).join('')}</tr>
-            <tr><td>Price</td>${items.map(i => `<td><strong>₹${Number(i.priceCr).toFixed(2)} Cr</strong></td>`).join('')}</tr>
-            <tr><td>Carpet Area</td>${items.map(i => `<td>${i.area} sq.ft.</td>`).join('')}</tr>
-            <tr><td>₹ / sq.ft.</td>${items.map(i => `<td>${formatINR((i.priceCr*1e7)/Math.max(1,i.area))}</td>`).join('')}</tr>
-            <tr><td>Age / Band</td>${items.map(i => `<td>${i.age} yrs (${getAgeBand(i.age)})</td>`).join('')}</tr>
-            <tr><td>Floor / Facing</td>${items.map(i => `<td>Fl ${i.floor} · ${i.facing}</td>`).join('')}</tr>
-            <tr><td>Parking / OC</td>${items.map(i => `<td>${i.parking||1} · ${i.ocReady?'Ready OC':'UC'}</td>`).join('')}</tr>
-          </tbody>
-        </table>
-      `;
-      document.getElementById('compareModal').classList.add('open');
-    }
-    function openPitchDeckModal() {
-      const items = state.listings.filter(l => compareIds.has(l.id));
-      if (!items.length) return toast('Select at least 1 property first.');
-      document.getElementById('pitchBody').innerHTML = `
-        <p class="muted">Prepared by ABC Homes Advisory · Client-safe shortlist (brokerage &amp; mandate terms excluded).</p>
-        <div class="grid-2">` + items.map(i => `
-          <div class="card" style="margin-bottom:0;">
-            <img src="${i.photos?.[0]||''}" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:8px;" />
-            <h3 style="margin:0 0 4px;">${i.title}</h3>
-            <div class="muted">${i.location} · ${i.bhk} BHK · ${i.area} sq.ft. · Floor ${i.floor} · ${i.facing}</div>
-            <div class="price num-tab" style="margin-top:6px;">₹${Number(i.priceCr).toFixed(2)} Cr</div>
-          </div>
-        `).join('') + `</div>
-      `;
-      document.getElementById('pitchModal').classList.add('open');
-    }
-
-    function openInquiryModal(listingId) {
-      const lst = state.listings.find(l => l.id === listingId);
-      if (!lst) return;
-      document.getElementById('inqListingId').value = lst.id;
-      document.getElementById('inqTitle').textContent = `Request — ${lst.title}`;
-      const curCust = getCurrentCustomer();
-      if (curCust?.name) document.getElementById('inqName').value = curCust.name;
-      if (curCust?.phone) document.getElementById('inqPhone').value = curCust.phone;
-      document.getElementById('inquiryModal').classList.add('open');
-    }
-    function submitInquiry() {
-      const id = document.getElementById('inqListingId').value;
-      const lst = state.listings.find(l => l.id === id);
-      const inq = {
-        id: 'inq_' + Date.now(),
-        listingId: id,
-        listingTitle: lst?.title || id,
-        clientName: document.getElementById('inqName').value.trim() || 'Client',
-        type: document.getElementById('inqType').value,
-        phone: document.getElementById('inqPhone').value.trim(),
-        note: document.getElementById('inqNote').value.trim(),
-        status: 'new',
-        createdAt: new Date().toISOString()
-      };
-      state.inquiries.unshift(inq);
-      state.auditLog.push({ at: inq.createdAt, actor: 'Client', action: 'Inquiry', detail: `${inq.listingTitle} (${inq.type})` });
-      saveState();
-      syncPayloadToSheet('createInquiry', { inquiry: inq });
-      closeModal('inquiryModal');
-      toast('Inquiry logged & synced to Sheet.');
-    }
-
-    function findDuplicates(title, location, area, floor) {
-      return state.listings.filter(l =>
-        l.location === location &&
-        Math.abs(Number(l.area || 0) - Number(area || 0)) <= 120 &&
-        Math.abs(Number(l.floor || 0) - Number(floor || 0)) <= 3
-      );
-    }
-
-    function renderHeaderKpis() {
-      const el = document.getElementById('syncStatus');
-      const url = getEffectiveScriptUrl(cfg);
-      if (url) { el.textContent = 'Sheet Linked'; el.className = 'pill ok'; }
-      else { el.textContent = 'Local Mode'; el.className = 'pill warn'; }
-      document.getElementById('kpiListings').textContent = state.listings.length;
-      document.getElementById('kpiPending').textContent = state.submissions.filter(s => s.status !== 'approved' && s.status !== 'rejected').length;
-      document.getElementById('kpiInquiries').textContent = state.inquiries.length;
-    }
-
-    function renderListingCards(items, isBroker) {
-      if (!items.length) return '<div class="card muted">No properties match the current filters.</div>';
-      return `<div class="grid-3">` + items.map(lst => {
-        const isRent = lst.transactionType === 'rent';
-        const photo = lst.photos?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60';
-        const brok = (Number(lst.priceCr || 0) * Number(lst.brokeragePct || 2) / 100).toFixed(2);
-        const cob = (Number(lst.priceCr || 0) * Number(lst.cobrokePct || 0) / 100).toFixed(2);
-        const rentVal = Number(lst.monthlyRent || 0);
-        const depAmt = rentVal * Number(lst.depositMonths || 4);
-        const isComp = compareIds.has(lst.id);
-        return `
-          <div class="listing-card">
-            <div class="listing-media">
-              <img src="${photo}" alt="${lst.title}" />
-              <div class="media-badges">
-                <span class="media-badge" style="background:${isRent ? 'rgba(198,156,83,0.92)' : 'rgba(14,138,125,0.92)'};">${isRent ? 'FOR RENT' : 'FOR SALE'}</span>
-                <span class="media-badge">${(lst.photos?.length || 1)} Photos</span>
-                ${isRent ? `<span class="media-badge">${lst.furnishing || 'Semi-Furnished'}</span>` : (lst.ocReady ? '<span class="media-badge">Ready OC</span>' : '<span class="media-badge">UC</span>')}
-              </div>
-            </div>
-            <div class="listing-body">
-              <div class="row-between">
-                <strong>${lst.title}</strong>
-                <span class="pill teal">${lst.bhk} BHK</span>
-              </div>
-              <div class="muted">${lst.location} · ${lst.area} sf · Fl ${lst.floor} · ${lst.facing}</div>
-              ${isRent
-                ? `<div class="price num-tab">${formatINR(rentVal)}/mo <span class="muted" style="font-weight:500;">(Dep: ${lst.depositMonths || 4} mo · ${formatINR(depAmt)})</span></div>`
-                : `<div class="price num-tab">₹${Number(lst.priceCr).toFixed(2)} Cr <span class="muted" style="font-weight:500;">(${formatINR((lst.priceCr*1e7)/Math.max(1,lst.area))}/sf)</span></div>`
-              }
-              ${isBroker ? (isRent
-                ? `<div class="muted num-tab">Lease: ${lst.leaseTermMonths || 11} mo · Brok: ${formatINR(rentVal * (lst.brokeragePct || 1))} · Mandate: ${lst.mandateExpiry || '—'}</div>`
-                : `<div class="muted num-tab">Brok: ₹${brok} Cr · Co-Broke: ₹${cob} Cr · Mandate: ${lst.mandateExpiry || '—'}</div>`
-              ) : ''}
-              <div class="row" style="margin-top:auto;">
-                <button class="ghost small" onclick="openLightbox('${lst.id}')">Media &amp; Vastu</button>
-                ${isRent ? '' : `<button class="ghost small" onclick="openCostSheetModal(${lst.priceCr})">Cost Sheet</button>`}
-                <button class="gold small" onclick="openBrochureModal('${lst.id}')">Brochure</button>
-                <button class="small" onclick="openInquiryModal('${lst.id}')">Inquire</button>
-                <button class="chip ${isComp?'active':''}" onclick="toggleCompare('${lst.id}')">${isComp?'Comparing':'Compare'}</button>
-                ${isBroker ? `<button class="danger small" onclick="deleteListing('${lst.id}')">Delete</button>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('') + `</div>`;
-    }
-
-    function deleteListing(id) {
-      state.listings = state.listings.filter(x => x.id !== id);
-      compareIds.delete(id);
-      saveState(); syncPayloadToSheet('deleteListing', { id }); renderCompareBar(); render(); toast('Mandate deleted.');
-    }
-
-    function saveAgeMatrix() {
-      const locId = document.getElementById('matrixLocSelect').value;
-      const idx = state.locations.findIndex(l => l.id === locId);
-      if (idx === -1) return;
-      const baseRate = Number(document.getElementById('matrixBaseRate').value || 28000);
-      const ageMatrix = {};
-      ['0-5', '6-15', '16-25', '25+'].forEach(band => {
-        const key = band.replace('+', 'plus').replace('-', '_');
-        ageMatrix[band] = {
-          mode: document.getElementById(`mode_${key}`).value,
-          value: Number(document.getElementById(`val_${key}`).value || 1)
-        };
-      });
-      state.locations[idx] = normalizeLocality(Object.assign({}, state.locations[idx], { baseRate, ageMatrix }));
-      selectedMatrixLocId = locId;
-      saveState();
-      syncPayloadToSheet('upsertLocality', { locality: state.locations[idx], localities: state.locations });
-      render(); toast('Age-band matrix saved & synced.');
-    }
-
-    function renderBrokerPortal(root) {
-      if (!brokerUnlocked) {
-        root.innerHTML = `
-          <div class="card" style="max-width:420px; margin:20px auto;">
-            <h2 style="margin-top:0;">Broker PIN Gate</h2>
-            <p class="muted">Default PIN is <code>1234</code>. Update in Connect Sheet.</p>
-            <label>PIN</label><input id="brokerPinInput" type="password" placeholder="1234" />
-            <button style="margin-top:12px;" onclick="unlockBroker()">Unlock Broker Portal</button>
-          </div>`;
-        return;
-      }
-      const pending = state.submissions.filter(s => s.status !== 'approved' && s.status !== 'rejected');
-      const loc = normalizeLocality(state.locations.find(l => l.id === selectedMatrixLocId) || state.locations[0] || {});
-
-      root.innerHTML = `
-        <div class="tabs">
-          <button class="tab-btn ${activeBrokerTab==='showcase'?'active':''}" onclick="activeBrokerTab='showcase';render()">Curated Mandates</button>
-          <button class="tab-btn ${activeBrokerTab==='add'?'active':''}" onclick="activeBrokerTab='add';render()">Add Mandate</button>
-          <button class="tab-btn ${activeBrokerTab==='queue'?'active':''}" onclick="activeBrokerTab='queue';render()">Seller Queue (${pending.length})</button>
-          <button class="tab-btn ${activeBrokerTab==='inquiries'?'active':''}" onclick="activeBrokerTab='inquiries';render()">Inquiries (${state.inquiries.length})</button>
-          <button class="tab-btn ${activeBrokerTab==='clients'?'active':''}" onclick="activeBrokerTab='clients';render()">Buyer Profiles (${state.customers.length})</button>
-          <button class="tab-btn ${activeBrokerTab==='localities'?'active':''}" onclick="activeBrokerTab='localities';render()">Localities &amp; Age Matrix</button>
-          <button class="tab-btn ${activeBrokerTab==='audit'?'active':''}" onclick="activeBrokerTab='audit';render()">Audit Log</button>
-        </div>
-
-        ${activeBrokerTab === 'showcase' ? `
-          <div class="card">
-            <div class="row-between" style="margin-bottom:12px;">
-              <div class="row" style="gap:12px;">
-                <h2 style="margin:0;">Curated Mandates</h2>
-                <div class="chips">
-                  <button class="chip ${brokerTxFilter==='ALL'?'active':''}" onclick="brokerTxFilter='ALL';render()">All</button>
-                  <button class="chip ${brokerTxFilter==='buy'?'active':''}" onclick="brokerTxFilter='buy';render()">For Sale</button>
-                  <button class="chip ${brokerTxFilter==='rent'?'active':''}" onclick="brokerTxFilter='rent';render()">Rentals</button>
-                </div>
-              </div>
-              <div class="row">
-                <button class="ghost small" onclick="openWaModal()">Import WhatsApp</button>
-                <button class="ghost small" onclick="exportListingsCsv()">Export CSV</button>
-                <button class="ghost small" onclick="syncAllToSheet()">Sync Local → Sheet</button>
-              </div>
-            </div>
-            ${renderListingCards(state.listings.filter(l => brokerTxFilter === 'ALL' || (l.transactionType || 'buy') === brokerTxFilter), true)}
-          </div>` : ''}
-
-        ${activeBrokerTab === 'add' ? `
-          <div class="card">
-            <h2 style="margin-top:0;">Add Mandate (with Duplicate Guard)</h2>
-            <div class="grid-2">
-              <div>
-                <label>Transaction Type</label>
-                <select id="newTxType" onchange="toggleNewListingTxFields()">
-                  <option value="buy">For Sale (Buy)</option>
-                  <option value="rent">Rental (Lease)</option>
-                </select>
-              </div>
-              <div><label>Title</label><input id="newTitle" placeholder="Altamount Sea Residence 3BHK" /></div>
-              <div><label>Locality</label><select id="newLoc">${state.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join('')}</select></div>
-              <div><label>BHK</label><input id="newBhk" type="number" value="3" /></div>
-              <div><label>Carpet Area (sq.ft.)</label><input id="newArea" type="number" value="1300" /></div>
-              <div><label>Floor</label><input id="newFloor" type="number" value="12" /></div>
-              <div><label>Age (yrs)</label><input id="newAge" type="number" value="6" /></div>
-              <div id="newPriceWrap"><label>Price (₹ Cr)</label><input id="newPrice" type="number" step="0.05" value="7.5" /></div>
-              <div id="newRentWrap" style="display:none;"><label>Monthly Rent (₹)</label><input id="newMonthlyRent" type="number" step="5000" value="150000" /></div>
-              <div id="newDepositWrap" style="display:none;"><label>Deposit (Months)</label><input id="newDepositMonths" type="number" value="4" /></div>
-              <div id="newLeaseWrap" style="display:none;"><label>Lease Term (Months)</label><input id="newLeaseTerm" type="number" value="11" /></div>
-              <div id="newFurnishWrap" style="display:none;"><label>Furnishing</label><select id="newFurnishing"><option>Unfurnished</option><option selected>Semi-Furnished</option><option>Fully Furnished</option></select></div>
-              <div><label>Facing</label><select id="newFacing"><option>Sea View</option><option>East</option><option>North</option><option>Garden</option><option>West</option></select></div>
-              <div><label>Co-Broke Split (%)</label><input id="newCobroke" type="number" step="0.25" value="1" /></div>
-              <div><label>Mandate Expiry</label><input id="newExpiry" type="date" value="2027-06-30" /></div>
-              <div><label>Photo URLs (comma-separated)</label><input id="newPhotos" placeholder="https://..., https://..." /></div>
-              <div><label>Video Tour URL</label><input id="newVideo" placeholder="YouTube / Vimeo / Stream / MP4" /></div>
-              <div style="grid-column: 1 / -1;">
-                <label>Upload Local Photos (auto-compressed thumbnail)</label>
-                <input id="newPhotoUpload" type="file" accept="image/*" multiple onchange="handleDraftPhotoUpload(this.files, false)" />
-                <div id="newPhotoPreview" class="media-preview-strip"></div>
-              </div>
-            </div>
-            <button style="margin-top:14px;" onclick="addBrokerListing()">Publish Mandate</button>
-          </div>` : ''}
-
-        ${activeBrokerTab === 'queue' ? `
-          <div class="card">
-            <h2 style="margin-top:0;">Seller / Builder Intake Queue</h2>
-            ${pending.length ? `<table><thead><tr><th>Title</th><th>RERA / OC</th><th>Duplicate Check</th><th>Actions</th></tr></thead><tbody>` +
-              pending.map(s => {
-                const dups = findDuplicates(s.title, s.location, s.area, s.floor);
-                return `<tr>
-                  <td><strong>${s.title}</strong><br><span class="muted">${s.location} · ₹${s.priceCr} Cr</span></td>
-                  <td>${s.reraId || '—'} · ${s.ocReady ? 'OC' : 'UC'}</td>
-                  <td>${dups.length ? `<span class="pill warn">${dups.length} similar</span>` : '<span class="pill ok">Clean</span>'}</td>
-                  <td class="row"><button class="small" onclick="approveSub('${s.id}')">Approve</button><button class="danger small" onclick="rejectSub('${s.id}')">Reject</button></td>
-                </tr>`;
-              }).join('') + `</tbody></table>` : '<p class="muted">No pending submissions.</p>'}
-          </div>` : ''}
-
-        ${activeBrokerTab === 'inquiries' ? `
-          <div class="card">
-            <h2 style="margin-top:0;">Client Inquiries &amp; Viewings</h2>
-            ${state.inquiries.length ? `<table><thead><tr><th>Client</th><th>Property</th><th>Type</th><th>Contact &amp; Note</th></tr></thead><tbody>` +
-              state.inquiries.map(q => `<tr><td>${q.clientName}</td><td>${q.listingTitle}</td><td><span class="pill teal">${q.type}</span></td><td>${q.phone || ''} · ${q.note || ''}</td></tr>`).join('') +
-              `</tbody></table>` : '<p class="muted">No inquiries yet.</p>'}
-          </div>` : ''}
-
-        ${activeBrokerTab === 'localities' ? `
-          <div class="card">
-            <h2 style="margin-top:0;">Valuation Age-Band Matrix (Per Locality)</h2>
-            <div class="grid-2" style="margin-bottom:12px;">
-              <div><label>Locality</label><select id="matrixLocSelect" onchange="selectedMatrixLocId=this.value;render()">${state.locations.map(l => `<option value="${l.id}" ${l.id===loc.id?'selected':''}>${l.name}</option>`).join('')}</select></div>
-              <div><label>Base Rate (₹ / sq.ft.)</label><input id="matrixBaseRate" type="number" value="${loc.baseRate}" /></div>
-            </div>
-            <table>
-              <thead><tr><th>Age Band</th><th>Mode</th><th>Value</th></tr></thead>
-              <tbody>
-                ${['0-5','6-15','16-25','25+'].map(band => {
-                  const key = band.replace('+','plus').replace('-','_');
-                  const rule = loc.ageMatrix[band] || DEFAULT_AGE_MATRIX[band];
-                  return `<tr><td><strong>${band} yrs</strong></td><td><select id="mode_${key}"><option value="multiplier" ${rule.mode==='multiplier'?'selected':''}>Multiplier (×)</option><option value="override" ${rule.mode==='override'?'selected':''}>Override (₹/sf)</option></select></td><td><input id="val_${key}" type="number" step="0.01" value="${rule.value}" /></td></tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-            <button style="margin-top:14px;" onclick="saveAgeMatrix()">Save Age-Band Matrix</button>
-          </div>` : ''}
-
-        ${activeBrokerTab === 'clients' ? `
-          <div class="card">
-            <div class="row-between" style="margin-bottom:12px;">
-              <h2 style="margin:0;">Buyer Profiles &amp; Mandates</h2>
-              <div class="row">
-                <button class="small" onclick="openBrokerClientEditor(null)">+ Add Buyer</button>
-                <button class="ghost small" onclick="navigate('#/client/' + (state.customers[0]?.id || 'c1'))">Open Client View</button>
-              </div>
-            </div>
-            <table>
-              <thead><tr><th>Buyer</th><th>Budget</th><th>Min BHK / Carpet</th><th>Locations &amp; Facing</th><th>Actions</th></tr></thead>
-              <tbody>` +
-                state.customers.map(c => `
-                  <tr>
-                    <td><strong>${c.name}</strong> <span class="pill">${c.nationality || 'India Resident'}</span><br><span class="muted">${c.phone || ''} · ${c.email || ''}</span><br><span class="muted num-tab">Cheque ${c.chequePct ?? 85}% / Cash ${c.cashPct ?? 15}% · Loan: ${c.loanPlanning || 'Undecided'}</span></td>
-                    <td class="num-tab">₹${Number(c.budgetCr || 0).toFixed(2)} Cr</td>
-                    <td class="num-tab">${c.minBhk || 2} BHK · ${c.minCarpet || 0} sf ${c.ocOnly ? '· OC' : ''}</td>
-                    <td>${(c.locations || []).join(', ')}<br><span class="muted">${(c.facings || []).join(', ')}</span></td>
-                    <td class="row">
-                      <button class="ghost small" onclick="openBrokerClientEditor('${c.id}')">Edit</button>
-                      <button class="ghost small" onclick="copyClientLink('${c.id}')">Copy Link</button>
-                      <button class="small" onclick="activeClientId='${c.id}';navigate('#/client/${c.id}')">View Portal</button>
-                    </td>
-                  </tr>
-                `).join('') + `
-              </tbody>
-            </table>
-          </div>` : ''}
-
-        ${activeBrokerTab === 'audit' ? `
-          <div class="card">
-            <h2 style="margin-top:0;">Audit Log</h2>
-            <table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody>` +
-              state.auditLog.slice().reverse().map(a => `<tr><td>${a.at||''}</td><td>${a.actor||''}</td><td>${a.action||''}</td><td>${a.detail||''}</td></tr>`).join('') +
-              `</tbody></table>
-          </div>` : ''}
-      `;
-    }
-
-    function unlockBroker() {
-      if ((document.getElementById('brokerPinInput').value || '').trim() === (cfg.pin || '1234').trim()) {
-        brokerUnlocked = true; render(); toast('Broker Portal unlocked.');
-      } else toast('Invalid PIN.');
-    }
-
-    function addBrokerListing() {
-      const area = Number(document.getElementById('newArea').value || 1200);
-      const floor = Number(document.getElementById('newFloor').value || 10);
-      const locName = document.getElementById('newLoc').value;
-      const dups = findDuplicates('', locName, area, floor);
-      if (dups.length && !confirm(`Duplicate guard: ${dups.length} similar mandate(s) exist in ${locName}. Publish anyway?`)) return;
-
-      const photos = [...(document.getElementById('newPhotos').value || '').split(',').map(s => s.trim()).filter(Boolean), ...draftUploadedMedia];
-      const lst = {
-        id: 'lst_' + Date.now(),
-        title: document.getElementById('newTitle').value.trim() || 'Untitled Mumbai Mandate',
-        location: locName,
-        bhk: Number(document.getElementById('newBhk').value || 3),
-        area, floor,
-        transactionType: (document.getElementById('newTxType')?.value || 'buy'),
-        age: Number(document.getElementById('newAge').value || 5),
-        priceCr: (document.getElementById('newTxType')?.value === 'rent') ? 0 : Number(document.getElementById('newPrice').value || 5),
-        monthlyRent: (document.getElementById('newTxType')?.value === 'rent') ? Number(document.getElementById('newMonthlyRent').value || 0) : 0,
-        depositMonths: (document.getElementById('newTxType')?.value === 'rent') ? Number(document.getElementById('newDepositMonths').value || 4) : 0,
-        leaseTermMonths: (document.getElementById('newTxType')?.value === 'rent') ? Number(document.getElementById('newLeaseTerm').value || 11) : 0,
-        furnishing: (document.getElementById('newTxType')?.value === 'rent') ? (document.getElementById('newFurnishing').value || 'Semi-Furnished') : '',
-        facing: document.getElementById('newFacing').value,
-        cobrokePct: Number(document.getElementById('newCobroke').value || 0),
-        mandateExpiry: document.getElementById('newExpiry').value,
-        brokeragePct: 2, ocReady: true,
-        photos: photos.length ? photos : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60'],
-        videoUrl: document.getElementById('newVideo').value.trim(),
-        status: 'active'
-      };
-      state.listings.unshift(lst);
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Broker', action: 'Added Mandate', detail: lst.title });
-      draftUploadedMedia = []; saveState(); syncPayloadToSheet('upsertListing', { listing: lst }); activeBrokerTab = 'showcase'; render(); toast('Mandate published.');
-    }
-
-    function approveSub(id) {
-      const sub = state.submissions.find(s => s.id === id);
-      if (!sub) return;
-      sub.status = 'approved';
-      const lst = {
-        id: 'lst_' + Date.now(), title: sub.title, location: sub.location, bhk: sub.bhk || 3,
-        transactionType: sub.transactionType || 'buy',
-        area: sub.area || 1100, floor: sub.floor || 10, age: sub.age || 4,
-        priceCr: sub.transactionType === 'rent' ? 0 : (sub.priceCr || 4.5),
-        monthlyRent: sub.monthlyRent || 0, depositMonths: sub.depositMonths || 0,
-        leaseTermMonths: sub.leaseTermMonths || 0, furnishing: sub.furnishing || '',
-        facing: sub.facing || 'East', ocReady: !!sub.ocReady, reraId: sub.reraId || '',
-        brokeragePct: 2, cobrokePct: 1, mandateExpiry: '2027-06-30',
-        photos: (sub.photos && sub.photos.length) ? sub.photos : (sub.photo ? [sub.photo] : ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=60']),
-        videoUrl: sub.videoUrl || '', status: 'active'
-      };
-      state.listings.unshift(lst);
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Broker', action: 'Approved Submission', detail: sub.title });
-      saveState(); syncPayloadToSheet('approveSubmission', { submissionId: id, listing: lst }); render(); toast('Approved & published.');
-    }
-    function rejectSub(id) {
-      const sub = state.submissions.find(s => s.id === id);
-      if (!sub) return;
-      sub.status = 'rejected';
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Broker', action: 'Rejected Submission', detail: sub.title });
-      saveState(); syncPayloadToSheet('rejectSubmission', { submissionId: id }); render(); toast('Rejected.');
-    }
-
-    function getCurrentCustomer() {
-      const hashMatch = (location.hash || '').match(/^#\/client\/([^/?#]+)/);
-      const targetId = hashMatch ? hashMatch[1] : activeClientId;
-      return state.customers.find(c => c.id === targetId) || state.customers[0] || {
-        id: 'c1', name: 'Aarav Mehta', phone: '', email: '', budgetCr: 12, minBhk: 3,
-        minCarpet: 1200, ocOnly: true, locations: ['Bandra West', 'Worli'], facings: ['Sea View', 'East'], notes: ''
-      };
-    }
-
-    function applyCustomerToFilters(cust) {
-      activeClientId = cust.id;
-      filterMaxCr = Number(cust.budgetCr || 25);
-      filterOcOnly = !!cust.ocOnly;
-      clientFacings = new Set(cust.facings || []);
-      filterLoc = (cust.locations && cust.locations.length === 1) ? cust.locations[0] : 'ALL';
-    }
-
-    function switchClientProfile(id) {
-      const cust = state.customers.find(c => c.id === id);
-      if (!cust) return;
-      applyCustomerToFilters(cust);
-      location.hash = '#/client/' + cust.id;
-      render();
-    }
-
-    function saveBuyerProfile() {
-      const cust = getCurrentCustomer();
-      const locChecks = Array.from(document.querySelectorAll('.pref-loc-chk:checked')).map(el => el.value);
-      const updated = Object.assign({}, cust, {
-        name: document.getElementById('prefName').value.trim() || cust.name,
-        phone: document.getElementById('prefPhone').value.trim(),
-        email: document.getElementById('prefEmail').value.trim(),
-        budgetCr: Number(document.getElementById('prefBudget').value || 10),
-        minBhk: Number(document.getElementById('prefMinBhk').value || 2),
-        minCarpet: Number(document.getElementById('prefMinCarpet').value || 0),
-        ocOnly: document.getElementById('prefOcOnly').checked,
-        nationality: document.getElementById('prefNationality').value || 'India Resident',
-        chequePct: Number(document.getElementById('prefChequePct').value || 0),
-        cashPct: Number(document.getElementById('prefCashPct').value || 0),
-        loanPlanning: document.getElementById('prefLoanPlanning').value || 'Undecided',
-        locations: locChecks,
-        facings: Array.from(clientFacings),
-        notes: document.getElementById('prefNotes').value.trim()
-      });
-      const idx = state.customers.findIndex(c => c.id === cust.id);
-      if (idx >= 0) state.customers[idx] = updated; else state.customers.push(updated);
-      applyCustomerToFilters(updated);
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Client/Broker', action: 'Updated Buyer Profile', detail: updated.name });
-      saveState();
-      syncPayloadToSheet('upsertCustomer', { customer: updated });
-      render();
-      toast('Buyer profile & preferences saved.');
-    }
-
-    function copyClientLink(id) {
-      const url = location.origin + location.pathname + '#/client/' + id;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => toast('Client link copied.')).catch(() => toast(url));
-      } else {
-        toast(url);
-      }
-    }
-
-    function openBrokerClientEditor(id) {
-      editingClientId = id || null;
-      const c = state.customers.find(x => x.id === id) || {
-        id: 'c_' + Date.now(), name: '', phone: '', email: '', budgetCr: 10,
-        minBhk: 3, minCarpet: 1100, ocOnly: false, locations: ['Bandra West'], facings: ['East'], notes: ''
-      };
-      document.getElementById('bcId').value = c.id;
-      document.getElementById('bcName').value = c.name || '';
-      document.getElementById('bcPhone').value = c.phone || '';
-      document.getElementById('bcEmail').value = c.email || '';
-      document.getElementById('bcBudget').value = c.budgetCr ?? 10;
-      document.getElementById('bcMinBhk').value = c.minBhk ?? 3;
-      document.getElementById('bcMinCarpet').value = c.minCarpet ?? 1100;
-      document.getElementById('bcLocations').value = (c.locations || []).join(', ');
-      document.getElementById('bcFacings').value = (c.facings || []).join(', ');
-      document.getElementById('bcOcOnly').checked = !!c.ocOnly;
-      document.getElementById('bcNationality').value = c.nationality || 'India Resident';
-      const chq = c.chequePct != null ? Number(c.chequePct) : (c.cashPct != null ? Math.max(0, 100 - Number(c.cashPct)) : 85);
-      const csh = c.cashPct != null ? Number(c.cashPct) : Math.max(0, 100 - chq);
-      document.getElementById('bcChequePct').value = chq;
-      document.getElementById('bcCashPct').value = csh;
-      document.getElementById('bcLoanPlanning').value = c.loanPlanning || 'Undecided';
-      document.getElementById('bcNotes').value = c.notes || '';
-      document.getElementById('brokerClientModal').classList.add('open');
-    }
-
-    function saveBrokerClientEditor() {
-      const id = document.getElementById('bcId').value || ('c_' + Date.now());
-      const locs = document.getElementById('bcLocations').value.split(',').map(s => s.trim()).filter(Boolean);
-      const facs = document.getElementById('bcFacings').value.split(',').map(s => s.trim()).filter(Boolean);
-      const updated = {
-        id,
-        name: document.getElementById('bcName').value.trim() || 'Buyer Mandate',
-        phone: document.getElementById('bcPhone').value.trim(),
-        email: document.getElementById('bcEmail').value.trim(),
-        budgetCr: Number(document.getElementById('bcBudget').value || 10),
-        minBhk: Number(document.getElementById('bcMinBhk').value || 2),
-        minCarpet: Number(document.getElementById('bcMinCarpet').value || 0),
-        ocOnly: document.getElementById('bcOcOnly').checked,
-        nationality: document.getElementById('bcNationality').value || 'India Resident',
-        chequePct: Number(document.getElementById('bcChequePct').value || 0),
-        cashPct: Number(document.getElementById('bcCashPct').value || 0),
-        loanPlanning: document.getElementById('bcLoanPlanning').value || 'Undecided',
-        locations: locs.length ? locs : ['Bandra West'],
-        facings: facs,
-        notes: document.getElementById('bcNotes').value.trim()
-      };
-      const idx = state.customers.findIndex(x => x.id === id);
-      if (idx >= 0) state.customers[idx] = updated; else state.customers.push(updated);
-      activeClientId = id;
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Broker', action: 'Saved Buyer Profile', detail: updated.name });
-      saveState();
-      syncPayloadToSheet('upsertCustomer', { customer: updated });
-      closeModal('brokerClientModal');
-      render();
-      toast('Buyer profile saved & synced.');
-    }
-
-    function syncFundingSplit(source, prefix) {
-      const chqEl = document.getElementById(prefix + 'ChequePct');
-      const cshEl = document.getElementById(prefix + 'CashPct');
-      if (!chqEl || !cshEl) return;
-      let val = Math.max(0, Math.min(100, Number(source === 'cheque' ? chqEl.value : cshEl.value) || 0));
-      if (source === 'cheque') {
-        chqEl.value = val;
-        cshEl.value = 100 - val;
-      } else {
-        cshEl.value = val;
-        chqEl.value = 100 - val;
-      }
-    }
-    function syncBrokerFundingSplit(source) { syncFundingSplit(source, 'bc'); }
-
-    function createBuyerProfile() {
-      const id = 'c_' + Date.now();
-      const fresh = {
-        id,
-        name: 'New Buyer Mandate',
-        phone: '',
-        email: '',
-        budgetCr: 8.5,
-        minBhk: 3,
-        minCarpet: 1100,
-        ocOnly: false,
-        locations: ['Bandra West'],
-        facings: ['East'],
-        notes: ''
-      };
-      state.customers.push(fresh);
-      applyCustomerToFilters(fresh);
-      saveState();
-      syncPayloadToSheet('upsertCustomer', { customer: fresh });
-      location.hash = '#/client/' + id;
-      render();
-      toast('Created new buyer profile.');
+      return true;
     }
 
     function scoreListingForBuyer(lst, cust) {
@@ -1617,528 +527,517 @@
       if (!cust.locations?.length || cust.locations.includes(lst.location)) score += 15;
       if (!cust.facings?.length || cust.facings.includes(lst.facing)) score += 10;
       if (!cust.ocOnly || lst.ocReady) score += 5;
-      return score;
+      if (lst.isJodi && (cust.jodiPreference === 'Jodi Only' || (cust.jodiPreference === 'Open to Jodi' && state.associations.jodiMatchingMode === 'flexible'))) {
+        score += Number(state.associations.jodiBonusScore || 8);
+      }
+      return Math.min(100, score);
+    }
+
+    function renderHeaderKpis() {
+      const el = document.getElementById('syncStatus');
+      el.textContent = cfg.scriptUrl ? 'Sheet Linked' : 'Local Mode';
+      el.className = cfg.scriptUrl ? 'pill ok' : 'pill warn';
+      document.getElementById('kpiListings').textContent = state.listings.length;
+      document.getElementById('kpiPending').textContent = state.submissions.filter(s => s.status !== 'approved' && s.status !== 'rejected').length;
+      document.getElementById('kpiInquiries').textContent = state.inquiries.length;
+    }
+
+    function renderListingCards(items, isBroker) {
+      if (!items.length) return '<div class="card muted">No properties match the current filters.</div>';
+      return `<div class="grid-3">` + items.map(lst => {
+        const isRent = lst.transactionType === 'rent';
+        const photo = lst.photos?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60';
+        const isComp = compareIds.has(lst.id);
+        return `
+          <div class="listing-card" data-testid="listing-card">
+            <div class="listing-media">
+              <img src="${photo}" alt="${esc(lst.title)}" />
+              <div class="media-badges">
+                <span class="media-badge" style="background:${isRent ? 'rgba(198,156,83,0.92)' : 'rgba(14,138,125,0.92)'};">${isRent ? 'FOR RENT' : 'FOR SALE'}</span>
+                ${lst.isJodi ? `<span class="media-badge" style="background:rgba(180,83,9,0.95);">JODI ${esc(lst.jodiConfig || '')}</span>` : ''}
+                <span class="media-badge">${isRent ? esc(lst.furnishing || 'Semi-Furnished') : (lst.ocReady ? 'Ready OC' : 'UC')}</span>
+              </div>
+            </div>
+            <div class="listing-body">
+              <div class="row-between"><strong>${esc(lst.title)}</strong><span class="pill teal">${lst.bhk} BHK</span></div>
+              <div class="muted">${esc(lst.location)} · ${lst.area} sf · Fl ${lst.floor} · ${esc(lst.facing)}${lst.isJodi ? ` · ${esc(lst.jodiStatus || 'Jodi')}` : ''}</div>
+              ${isRent
+                ? `<div class="price num-tab">${formatINR(lst.monthlyRent || 0)}/mo</div>`
+                : `<div class="price num-tab">₹${Number(lst.priceCr).toFixed(2)} Cr <span class="muted" style="font-weight:500;">(${formatINR((lst.priceCr*1e7)/Math.max(1,lst.area))}/sf)</span></div>`
+              }
+              <div class="row" style="margin-top:auto;">
+                <button class="ghost small" onclick="openLightbox('${lst.id}')">Media &amp; Vastu</button>
+                ${isRent ? '' : `<button class="ghost small" onclick="openCostSheetModal(${lst.priceCr})">Cost Sheet</button>`}
+                <button class="gold small" onclick="openBrochureModal('${lst.id}')">Brochure</button>
+                <button class="small" onclick="openInquiryModal('${lst.id}')">Inquire</button>
+                <button class="chip ${isComp?'active':''}" data-testid="compare-toggle" onclick="toggleCompare('${lst.id}')">${isComp?'Comparing':'Compare'}</button>
+                ${isBroker ? `<button class="danger small" data-testid="delete-mandate-btn" onclick="deleteListing('${lst.id}')">Delete</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+      }).join('') + `</div>`;
+    }
+
+    function deleteListing(id) {
+      state.listings = state.listings.filter(x => x.id !== id);
+      compareIds.delete(id);
+      saveState(); syncPayloadToSheet('deleteListing', { id }); renderCompareBar(); render(); toast('Mandate deleted.');
+    }
+
+    function renderBrokerPortal(root) {
+      if (!brokerUnlocked) {
+        root.innerHTML = `<div class="card" style="max-width:420px; margin:20px auto;"><h2 style="margin-top:0;">Broker PIN Gate</h2><p class="muted">Default PIN is <code>1234</code>.</p><label>PIN</label><input id="brokerPinInput" data-testid="broker-pin-input" type="password" placeholder="1234" /><button style="margin-top:12px;" data-testid="unlock-broker-btn" onclick="unlockBroker()">Unlock Broker Portal</button></div>`;
+        return;
+      }
+      const pending = state.submissions.filter(s => s.status !== 'approved' && s.status !== 'rejected');
+      const loc = normalizeLocality(state.locations.find(l => l.id === selectedMatrixLocId) || state.locations[0] || {});
+
+      root.innerHTML = `
+        <div class="tabs">
+          <button class="tab-btn ${activeBrokerTab==='showcase'?'active':''}" onclick="activeBrokerTab='showcase';render()">Curated Mandates</button>
+          <button class="tab-btn ${activeBrokerTab==='add'?'active':''}" onclick="activeBrokerTab='add';render()">Add Mandate</button>
+          <button class="tab-btn ${activeBrokerTab==='queue'?'active':''}" onclick="activeBrokerTab='queue';render()">Seller Queue (${pending.length})</button>
+          <button class="tab-btn ${activeBrokerTab==='clients'?'active':''}" onclick="activeBrokerTab='clients';render()">Buyer Profiles (${state.customers.length})</button>
+          <button class="tab-btn ${activeBrokerTab==='associations'?'active':''}" onclick="activeBrokerTab='associations';render()">Associations &amp; Matching</button>
+          <button class="tab-btn ${activeBrokerTab==='localities'?'active':''}" onclick="activeBrokerTab='localities';render()">Localities &amp; Age Matrix</button>
+        </div>
+
+        ${activeBrokerTab === 'showcase' ? `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <div class="chips">
+                <button class="chip ${brokerTxFilter==='ALL'?'active':''}" onclick="brokerTxFilter='ALL';render()">All</button>
+                <button class="chip ${brokerTxFilter==='buy'?'active':''}" onclick="brokerTxFilter='buy';render()">For Sale</button>
+                <button class="chip ${brokerTxFilter==='rent'?'active':''}" onclick="brokerTxFilter='rent';render()">Rentals</button>
+                <button class="chip ${brokerTxFilter==='jodi'?'active':''}" onclick="brokerTxFilter='jodi';render()">Jodi Only</button>
+              </div>
+              <div class="row">
+                <button class="ghost small" onclick="openWaModal()">Import WhatsApp</button>
+                <button class="ghost small" onclick="exportListingsCsv()">Export CSV</button>
+              </div>
+            </div>
+            ${renderListingCards(state.listings.filter(l => brokerTxFilter === 'ALL' || (brokerTxFilter === 'jodi' ? l.isJodi : (l.transactionType || 'buy') === brokerTxFilter)), true)}
+            <div class="muted" style="margin-top:12px;" data-testid="broker-terms-marker">ABC Homes Standard Mandate &amp; Co-Broke Terms v4</div>
+          </div>` : ''}
+
+        ${activeBrokerTab === 'add' ? `
+          <div class="card">
+            <h2 style="margin-top:0;">Add Mandate</h2>
+            <div class="grid-2">
+              <div><label>Transaction Type</label><select id="newTxType" onchange="toggleNewListingTxFields()"><option value="buy">For Sale</option><option value="rent">Rental</option></select></div>
+              <div><label>Title</label><input id="newTitle" placeholder="Worli Jodi Residence 3+3 BHK" /></div>
+              <div><label>Locality</label><select id="newLoc">${state.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join('')}</select></div>
+              <div><label>BHK</label><input id="newBhk" type="number" value="3" /></div>
+              <div><label>Carpet Area (sq.ft.)</label><input id="newArea" type="number" value="1400" /></div>
+              <div><label>Floor</label><input id="newFloor" type="number" value="15" /></div>
+              <div><label>Age (yrs)</label><input id="newAge" type="number" value="5" /></div>
+              <div id="newPriceWrap"><label>Price (₹ Cr)</label><input id="newPrice" type="number" step="0.05" value="9.5" /></div>
+              <div id="newRentWrap" style="display:none;"><label>Monthly Rent (₹)</label><input id="newMonthlyRent" type="number" value="180000" /></div>
+              <div><label>Facing</label><select id="newFacing"><option>Sea View</option><option>East</option><option>North</option><option>Garden</option><option>West</option></select></div>
+              <div class="card" style="grid-column:1/-1; margin:0; padding:12px; background:#f8fafc;">
+                <label style="display:inline-flex; align-items:center; gap:6px; margin:0 0 8px;"><input type="checkbox" id="newIsJodi" style="width:auto;" onchange="document.getElementById('newJodiFields').style.display=this.checked?'grid':'none'" /> Jodi Apartment Mandate</label>
+                <div id="newJodiFields" class="grid-3" style="display:none;">
+                  <div><label>Jodi Config</label><select id="newJodiConfig">${state.associations.jodiConfigs.map(c => `<option>${c}</option>`).join('')}</select></div>
+                  <div><label>Jodi Status</label><select id="newJodiStatus"><option>Combined</option><option>Adjacent – Convertible</option><option>Single Unit</option></select></div>
+                  <div><label>Combined Carpet (sq.ft.)</label><input id="newCombinedArea" type="number" value="2800" /></div>
+                </div>
+              </div>
+            </div>
+            <button style="margin-top:14px;" onclick="addBrokerListing()">Publish Mandate</button>
+          </div>` : ''}
+
+        ${activeBrokerTab === 'queue' ? `
+          <div class="card">
+            <h2 style="margin-top:0;">Seller / Builder Intake Queue</h2>
+            ${pending.length ? `<table><thead><tr><th>Title</th><th>Jodi</th><th>Actions</th></tr></thead><tbody>` + pending.map(s => `
+              <tr>
+                <td><strong>${esc(s.title)}</strong><br><span class="muted">${esc(s.location)} · ₹${s.priceCr} Cr</span></td>
+                <td>${s.isJodi ? `<span class="pill gold">${esc(s.jodiConfig || 'Jodi')}</span>` : '—'}</td>
+                <td class="row"><button class="small" onclick="approveSub('${s.id}')">Approve</button><button class="danger small" onclick="rejectSub('${s.id}')">Reject</button></td>
+              </tr>`).join('') + `</tbody></table>` : '<p class="muted">No pending submissions.</p>'}
+          </div>` : ''}
+
+        ${activeBrokerTab === 'clients' ? `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <h2 style="margin:0;">Buyer Profiles &amp; Jodi Preferences</h2>
+              <button class="small" onclick="openBrokerClientEditor(null)">+ Add Buyer</button>
+            </div>
+            <table><thead><tr><th>Buyer</th><th>Budget</th><th>Jodi Pref</th><th>Actions</th></tr></thead><tbody>` + state.customers.map(c => `
+              <tr>
+                <td><strong>${esc(c.name)}</strong><br><span class="muted">${(c.locations||[]).join(', ')}</span></td>
+                <td class="num-tab">₹${Number(c.budgetCr||0).toFixed(2)} Cr</td>
+                <td><span class="pill">${esc(c.jodiPreference || 'Open to Jodi')}</span></td>
+                <td class="row"><button class="ghost small" onclick="openBrokerClientEditor('${c.id}')">Edit</button><button class="small" onclick="navigate('#/client/${c.id}')">View Portal</button></td>
+              </tr>`).join('') + `</tbody></table>
+          </div>` : ''}
+
+        ${activeBrokerTab === 'associations' ? `
+          <div class="card">
+            <h2 style="margin-top:0;">Associations &amp; Jodi Matching Options</h2>
+            <div class="grid-2">
+              <div><label>Jodi Matching Mode</label><select id="assocJodiMode"><option value="flexible" ${state.associations.jodiMatchingMode==='flexible'?'selected':''}>Flexible (bonus score for compatible Jodi)</option><option value="strict" ${state.associations.jodiMatchingMode==='strict'?'selected':''}>Strict (exact Jodi preference match)</option></select></div>
+              <div><label>Jodi Bonus Score (0–25)</label><input id="assocJodiBonus" type="number" min="0" max="25" value="${state.associations.jodiBonusScore ?? 8}" /></div>
+              <div style="grid-column:1/-1;"><label>Master Jodi Configurations (comma-separated)</label><input id="assocJodiConfigs" value="${state.associations.jodiConfigs.join(', ')}" /></div>
+            </div>
+            <button style="margin-top:12px;" onclick="saveAssociationsConfig()">Save Associations Options</button>
+          </div>` : ''}
+
+        ${activeBrokerTab === 'localities' ? `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <h2 style="margin:0;">Valuation Base Rates &amp; Age Matrix</h2>
+              <select style="max-width:260px;" onchange="selectedMatrixLocId=this.value;render()">
+                ${state.locations.map(l => `<option value="${l.id}" ${l.id===loc.id?'selected':''}>${esc(l.name)}</option>`).join('')}
+              </select>
+            </div>
+            <p class="muted">${esc(loc.name)} · Base ${formatINR(loc.baseRate)}/sf · ${esc(loc.metro)} · ${esc(loc.commute)}</p>
+          </div>` : ''}
+      `;
+    }
+
+    function saveAssociationsConfig() {
+      state.associations = {
+        jodiMatchingMode: document.getElementById('assocJodiMode').value,
+        jodiBonusScore: Number(document.getElementById('assocJodiBonus').value || 8),
+        jodiConfigs: document.getElementById('assocJodiConfigs').value.split(',').map(s => s.trim()).filter(Boolean)
+      };
+      saveState(); syncPayloadToSheet('upsertAssociations', { associations: state.associations }); toast('Associations options saved.');
+    }
+
+    function unlockBroker() {
+      if ((document.getElementById('brokerPinInput').value || '').trim() === (cfg.pin || '1234').trim()) { brokerUnlocked = true; render(); toast('Broker Portal unlocked.'); }
+      else toast('Invalid PIN.');
+    }
+
+    function addBrokerListing() {
+      const isRent = document.getElementById('newTxType')?.value === 'rent';
+      const isJodi = !!document.getElementById('newIsJodi')?.checked;
+      const lst = {
+        id: 'lst_' + Date.now(), transactionType: isRent ? 'rent' : 'buy',
+        title: document.getElementById('newTitle').value.trim() || 'Untitled Mumbai Mandate',
+        location: document.getElementById('newLoc').value, bhk: Number(document.getElementById('newBhk').value || 3),
+        area: Number(document.getElementById('newArea').value || 1200), floor: Number(document.getElementById('newFloor').value || 10),
+        age: Number(document.getElementById('newAge').value || 5),
+        isJodi, jodiConfig: isJodi ? document.getElementById('newJodiConfig').value : '',
+        jodiStatus: isJodi ? document.getElementById('newJodiStatus').value : 'Single Unit',
+        combinedCarpetArea: isJodi ? Number(document.getElementById('newCombinedArea').value || 0) : 0,
+        priceCr: isRent ? 0 : Number(document.getElementById('newPrice').value || 5),
+        monthlyRent: isRent ? Number(document.getElementById('newMonthlyRent').value || 0) : 0,
+        facing: document.getElementById('newFacing').value, brokeragePct: 2, ocReady: true,
+        photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60'], status: 'active'
+      };
+      state.listings.unshift(lst); saveState(); syncPayloadToSheet('upsertListing', { listing: lst }); activeBrokerTab = 'showcase'; render(); toast('Mandate published.');
+    }
+
+    function approveSub(id) {
+      const sub = state.submissions.find(s => s.id === id); if (!sub) return;
+      sub.status = 'approved';
+      const lst = Object.assign({}, sub, { id: 'lst_' + Date.now(), status: 'active', photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=60'] });
+      state.listings.unshift(lst); saveState(); syncPayloadToSheet('approveSubmission', { submissionId: id, listing: lst }); render(); toast('Approved.');
+    }
+    function rejectSub(id) {
+      const sub = state.submissions.find(s => s.id === id); if (!sub) return;
+      sub.status = 'rejected'; saveState(); render(); toast('Rejected.');
+    }
+
+    function getCurrentCustomer() {
+      const m = (location.hash || '').match(/^#\/client\/([^/?#]+)/);
+      return state.customers.find(c => c.id === (m ? m[1] : activeClientId)) || state.customers[0];
     }
 
     function renderClientView(root) {
       const cust = getCurrentCustomer();
-      const allFacings = ['Sea View', 'East', 'North', 'Garden', 'West'];
+      activeClientId = cust.id;
       const filtered = state.listings
         .filter(l => {
           const tx = l.transactionType || 'buy';
           if (tx !== clientIntent) return false;
-          if (tx === 'rent') {
-            if (Number(l.monthlyRent || 0) > filterMaxRent) return false;
-          } else {
-            if (Number(l.priceCr || 0) > filterMaxCr) return false;
-          }
-          return (!filterOcOnly || tx === 'rent' || l.ocReady) &&
-            (filterLoc === 'ALL' || l.location === filterLoc) &&
-            (clientFacings.size === 0 || clientFacings.has(l.facing)) &&
-            Number(l.bhk || 0) >= Number(cust.minBhk || 0) &&
-            Number(l.area || 0) >= Number(cust.minCarpet || 0);
+          if (filterJodi === 'JODI' && !l.isJodi) return false;
+          if (filterJodi === 'SINGLE' && l.isJodi) return false;
+          if (!matchesJodiPreference(l, cust)) return false;
+          if (tx === 'buy' && Number(l.priceCr || 0) > filterMaxCr) return false;
+          return (!filterOcOnly || tx === 'rent' || l.ocReady) && (filterLoc === 'ALL' || l.location === filterLoc) && (clientFacings.size === 0 || clientFacings.has(l.facing));
         })
         .sort((a, b) => scoreListingForBuyer(b, cust) - scoreListingForBuyer(a, cust));
 
       root.innerHTML = `
         <div class="card">
-          <div class="row-between" style="margin-bottom:14px;">
-            <div>
-              <div class="row" style="gap:12px;">
-                <h2 style="margin:0;">Client Profile &amp; Preferences</h2>
-                <div class="chips">
-                  <button type="button" class="chip ${clientIntent==='buy'?'active':''}" onclick="clientIntent='buy';render()">Buy Properties</button>
-                  <button type="button" class="chip ${clientIntent==='rent'?'active':''}" onclick="clientIntent='rent';render()">Rent Properties</button>
-                </div>
-              </div>
-              <div class="row" style="gap:6px; margin-top:2px;">
-                <span class="muted">Shareable link: <code>#/client/${cust.id}</code></span>
-                <button type="button" class="ghost small" onclick="copyClientLink('${cust.id}')">Copy Link</button>
-                <span class="muted">· Matches scored against saved buyer brief</span>
-              </div>
-            </div>
-            <div class="row">
-              <select onchange="switchClientProfile(this.value)" style="width:auto;">
-                ${state.customers.map(c => `<option value="${c.id}" ${c.id===cust.id?'selected':''}>${c.name} (₹${Number(c.budgetCr).toFixed(1)} Cr)</option>`).join('')}
-              </select>
-              <button class="ghost small" onclick="createBuyerProfile()">+ New Profile</button>
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div><label>Buyer Name</label><input id="prefName" value="${cust.name || ''}" /></div>
-            <div><label>Max Budget (₹ Cr)</label><input id="prefBudget" type="number" step="0.25" value="${cust.budgetCr ?? 10}" /></div>
-            <div><label>Phone / WhatsApp</label><input id="prefPhone" value="${cust.phone || ''}" placeholder="+91 98..." /></div>
-            <div><label>Email</label><input id="prefEmail" value="${cust.email || ''}" placeholder="buyer@example.com" /></div>
-            <div><label>Minimum BHK</label><input id="prefMinBhk" type="number" min="1" max="7" value="${cust.minBhk ?? 2}" /></div>
-            <div><label>Minimum Carpet Area (sq.ft.)</label><input id="prefMinCarpet" type="number" step="50" value="${cust.minCarpet ?? 0}" /></div>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label>Preferred Localities</label>
+          <div class="row-between" style="margin-bottom:12px;">
+            <div class="row"><h2 style="margin:0;">Client Profile &amp; Jodi Preferences</h2>
               <div class="chips">
-                ${state.locations.map(l => `
-                  <label class="chip ${(cust.locations||[]).includes(l.name)?'active':''}" style="display:inline-flex; gap:5px; margin:0;">
-                    <input type="checkbox" class="pref-loc-chk" value="${l.name}" ${(cust.locations||[]).includes(l.name)?'checked':''} style="width:auto; margin:0;" />
-                    ${l.name}
-                  </label>
-                `).join('')}
+                <button class="chip ${clientIntent==='buy'?'active':''}" onclick="clientIntent='buy';render()">Buy</button>
+                <button class="chip ${clientIntent==='rent'?'active':''}" onclick="clientIntent='rent';render()">Rent</button>
               </div>
             </div>
-            <div>
-              <label>Preferred Facings &amp; Vastu</label>
-              <div class="chips">
-                ${allFacings.map(f => `<button type="button" class="chip ${clientFacings.has(f)?'active':''}" onclick="toggleFacing('${f}')">${f}</button>`).join('')}
-              </div>
-            </div>
+            <button data-testid="save-profile-btn" onclick="saveBuyerProfile()">Save Profile &amp; Sync</button>
           </div>
-
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div><label>Buyer Name</label><input id="prefName" data-testid="pref-name" value="${esc(cust.name || '')}" /></div>
+            <div><label>Max Budget (₹ Cr)</label><input id="prefBudget" type="number" step="0.25" value="${cust.budgetCr ?? 10}" oninput="filterMaxCr=Number(this.value||999)" /></div>
+            <div><label>Jodi Preference</label><select id="prefJodiPref">${['Open to Jodi','Jodi Only','Exclude Jodi'].map(p => `<option ${(cust.jodiPreference||'Open to Jodi')===p?'selected':''}>${p}</option>`).join('')}</select></div>
+            <div><label>Preferred Jodi Configs</label><input id="prefJodiConfigs" value="${(cust.jodiPreferredConfigs||[]).join(', ')}" placeholder="2+2 BHK, 3+3 BHK" /></div>
+          </div>
           <div class="grid-3" style="margin-bottom:12px;">
-            <div>
-              <label>Buyer Nationality / Residency</label>
-              <select id="prefNationality">
-                ${['India Resident','NRI','OCI','PIO','Foreign National'].map(n => `<option value="${n}" ${(cust.nationality||'India Resident')===n?'selected':''}>${n}</option>`).join('')}
-              </select>
-            </div>
-            <div><label>Cheque / Banking Share (%)</label><input id="prefChequePct" type="number" min="0" max="100" value="${cust.chequePct != null ? cust.chequePct : 85}" oninput="syncFundingSplit('cheque','pref')" /></div>
-            <div><label>Cash Share (%)</label><input id="prefCashPct" type="number" min="0" max="100" value="${cust.cashPct != null ? cust.cashPct : 15}" oninput="syncFundingSplit('cash','pref')" /></div>
+            <div><label>Nationality</label><select id="prefNationality">${['India Resident','NRI','OCI','PIO','Foreign National'].map(n => `<option ${(cust.nationality||'India Resident')===n?'selected':''}>${n}</option>`).join('')}</select></div>
+            <div><label>Cheque Share (%)</label><input id="prefChequePct" data-testid="pref-cheque-pct" type="number" min="0" max="100" value="${cust.chequePct ?? 85}" oninput="syncFundingSplit('cheque','pref')" /></div>
+            <div><label>Cash Share (%)</label><input id="prefCashPct" data-testid="pref-cash-pct" type="number" min="0" max="100" value="${cust.cashPct ?? 15}" oninput="syncFundingSplit('cash','pref')" /></div>
           </div>
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label>Planning to Take a Home Loan?</label>
-              <select id="prefLoanPlanning">
-                ${['Yes','No','Undecided'].map(opt => `<option value="${opt}" ${(cust.loanPlanning||'Undecided')===opt?'selected':''}>${opt}</option>`).join('')}
-              </select>
-            </div>
-            <div><label>Brief Notes (Floor, Parking, Vastu)</label><input id="prefNotes" value="${cust.notes || ''}" /></div>
-          </div>
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div style="display:flex; align-items:flex-end; gap:10px;">
-              <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
-                <input type="checkbox" id="prefOcOnly" ${cust.ocOnly?'checked':''} style="width:auto;" />
-                Require Ready OC only
-              </label>
-              <button onclick="saveBuyerProfile()">Save Profile &amp; Sync</button>
-            </div>
+          <div class="row">
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="prefOcOnly" ${cust.ocOnly?'checked':''} style="width:auto;" /> Ready OC only</label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="checkbox" id="prefJodiCombined" ${cust.jodiRequireCombined?'checked':''} style="width:auto;" /> Pre-combined Jodi only</label>
           </div>
         </div>
 
         <div class="card">
           <div class="row-between" style="margin-bottom:12px;">
-            <h2 style="margin:0;">Matched Homes for ${cust.name} (${filtered.length})</h2>
-            <div class="row num-tab">
-              <select onchange="filterLoc=this.value;render()" style="width:auto;">
-                <option value="ALL">All Locations</option>
-                ${state.locations.map(l => `<option value="${l.name}" ${filterLoc===l.name?'selected':''}>${l.name}</option>`).join('')}
-              </select>
-              <label style="margin:0; font-weight:600;">Slider Max ₹${filterMaxCr} Cr</label>
-              <input type="range" min="2" max="25" step="0.5" value="${filterMaxCr}" oninput="filterMaxCr=Number(this.value);render()" style="width:120px;" />
-              <button class="chip ${filterOcOnly?'active':''}" onclick="filterOcOnly=!filterOcOnly;render()">Ready OC</button>
+            <h2 style="margin:0;">Matched Homes (${filtered.length})</h2>
+            <div class="chips">
+              <button class="chip ${filterJodi==='ALL'?'active':''}" onclick="filterJodi='ALL';render()">All</button>
+              <button class="chip ${filterJodi==='JODI'?'active':''}" onclick="filterJodi='JODI';render()">Jodi Only</button>
+              <button class="chip ${filterJodi==='SINGLE'?'active':''}" onclick="filterJodi='SINGLE';render()">Single Units</button>
             </div>
           </div>
-          ${filtered.length ? `<div class="grid-3">` + filtered.map(lst => {
-            const score = scoreListingForBuyer(lst, cust);
-            const photo = lst.photos?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60';
-            const isComp = compareIds.has(lst.id);
-            return `
-              <div class="listing-card">
-                <div class="listing-media">
-                  <img src="${photo}" alt="${lst.title}" />
-                  <div class="media-badges">
-                    <span class="media-badge">${score}% Match</span>
-                    ${lst.ocReady ? '<span class="media-badge">Ready OC</span>' : '<span class="media-badge">UC</span>'}
-                  </div>
-                </div>
-                <div class="listing-body">
-                  <div class="row-between"><strong>${lst.title}</strong><span class="pill teal">${lst.bhk} BHK</span></div>
-                  <div class="muted">${lst.location} · ${lst.area} sf · Fl ${lst.floor} · ${lst.facing}</div>
-                  ${lst.transactionType === 'rent'
-                    ? `<div class="price num-tab">${formatINR(lst.monthlyRent || 0)}/mo <span class="muted" style="font-weight:500;">(Dep: ${lst.depositMonths || 4} mo)</span></div>`
-                    : `<div class="price num-tab">₹${Number(lst.priceCr).toFixed(2)} Cr <span class="muted" style="font-weight:500;">(${formatINR((lst.priceCr*1e7)/Math.max(1,lst.area))}/sf)</span></div>`
-                  }
-                  <div class="row" style="margin-top:auto;">
-                    <button class="ghost small" onclick="openLightbox('${lst.id}')">Media &amp; Vastu</button>
-                    <button class="ghost small" onclick="openCostSheetModal(${lst.priceCr})">Cost Sheet</button>
-                    <button class="gold small" onclick="openBrochureModal('${lst.id}')">Brochure</button>
-                    <button class="small" onclick="openInquiryModal('${lst.id}')">Inquire</button>
-                    <button class="chip ${isComp?'active':''}" onclick="toggleCompare('${lst.id}')">${isComp?'Comparing':'Compare'}</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('') + `</div>` : '<div class="muted">No homes match this buyer profile right now. Adjust budget, carpet area, or OC filter above.</div>'}
+          ${renderListingCards(filtered, false)}
         </div>
       `;
     }
-    function toggleFacing(f) { if (clientFacings.has(f)) clientFacings.delete(f); else clientFacings.add(f); render(); }
 
-    function renderSellerIntake(root) {
-      root.innerHTML = `
-        <div class="card" style="max-width:760px; margin:0 auto;">
-          <h2 style="margin-top:0;">Seller / Builder Mandate Intake</h2>
-          <div class="alert-warn">No direct cloud media upload in this build: paste hosted photo/video URLs. Submissions enter the ABC Homes approval queue.</div>
-          <div class="grid-2">
-            <div>
-              <label>Listing For</label>
-              <select id="subTxType" onchange="toggleSellerTxFields()">
-                <option value="buy">For Sale</option>
-                <option value="rent">For Rent (Lease)</option>
-              </select>
-            </div>
-            <div><label>Property Title</label><input id="subTitle" placeholder="Worli Sky Residences 3BHK" /></div>
-            <div><label>Locality</label><select id="subLoc">${state.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join('')}</select></div>
-            <div><label>BHK</label><input id="subBhk" type="number" value="3" /></div>
-            <div><label>Carpet Area (sq.ft.)</label><input id="subArea" type="number" value="1350" /></div>
-            <div><label>Floor</label><input id="subFloor" type="number" value="18" /></div>
-            <div><label>Age (yrs)</label><input id="subAge" type="number" value="3" /></div>
-            <div id="subPriceWrap"><label>Expected Price (₹ Cr)</label><input id="subPrice" type="number" step="0.05" value="6.2" /></div>
-            <div id="subRentWrap" style="display:none;"><label>Expected Monthly Rent (₹)</label><input id="subMonthlyRent" type="number" step="5000" value="125000" /></div>
-            <div id="subDepositWrap" style="display:none;"><label>Deposit (Months)</label><input id="subDepositMonths" type="number" value="4" /></div>
-            <div id="subLeaseWrap" style="display:none;"><label>Lease Term (Months)</label><input id="subLeaseTerm" type="number" value="11" /></div>
-            <div id="subFurnishWrap" style="display:none;"><label>Furnishing</label><select id="subFurnishing"><option>Unfurnished</option><option selected>Semi-Furnished</option><option>Fully Furnished</option></select></div>
-            <div><label>MahaRERA ID</label><input id="subRera" placeholder="P519000..." /></div>
-            <div><label>Facing</label><select id="subFacing"><option>Sea View</option><option>East</option><option>North</option><option>Garden</option><option>West</option></select></div>
-            <div><label>OC Status</label><select id="subOc"><option value="1">Ready OC</option><option value="0">Under Construction</option></select></div>
-            <div><label>Photo URL</label><input id="subPhoto" placeholder="https://..." /></div>
-            <div><label>Video Tour URL</label><input id="subVideo" placeholder="https://..." /></div>
-            <div style="grid-column: 1 / -1;">
-              <label>Upload Photos (optional, auto-compressed)</label>
-              <input id="subPhotoUpload" type="file" accept="image/*" multiple onchange="handleDraftPhotoUpload(this.files, true)" />
-              <div id="subPhotoPreview" class="media-preview-strip"></div>
-            </div>
-          </div>
-          <button style="margin-top:14px;" onclick="submitSellerForm()">Submit for Broker Approval</button>
-          <div id="subReceipt" style="margin-top:12px;"></div>
-        </div>
-      `;
+    function saveBuyerProfile() {
+      const cust = getCurrentCustomer();
+      const updated = Object.assign({}, cust, {
+        name: document.getElementById('prefName').value.trim() || cust.name,
+        budgetCr: Number(document.getElementById('prefBudget').value || 10),
+        jodiPreference: document.getElementById('prefJodiPref').value,
+        jodiPreferredConfigs: document.getElementById('prefJodiConfigs').value.split(',').map(s => s.trim()).filter(Boolean),
+        jodiRequireCombined: !!document.getElementById('prefJodiCombined').checked,
+        ocOnly: !!document.getElementById('prefOcOnly').checked,
+        nationality: document.getElementById('prefNationality').value,
+        chequePct: Number(document.getElementById('prefChequePct').value || 0),
+        cashPct: Number(document.getElementById('prefCashPct').value || 0)
+      });
+      const idx = state.customers.findIndex(c => c.id === cust.id);
+      if (idx >= 0) state.customers[idx] = updated;
+      saveState(); syncPayloadToSheet('upsertCustomer', { customer: updated }); render(); toast('Profile saved & synced.');
     }
-    function submitSellerForm() {
-      const sub = {
-        id: 'sub_' + Date.now(),
-        title: document.getElementById('subTitle').value.trim() || 'Seller Submission',
-        location: document.getElementById('subLoc').value,
-        bhk: Number(document.getElementById('subBhk').value || 3),
-        area: Number(document.getElementById('subArea').value || 1000),
-        floor: Number(document.getElementById('subFloor').value || 10),
-        age: Number(document.getElementById('subAge').value || 4),
-        transactionType: (document.getElementById('subTxType')?.value || 'buy'),
-        priceCr: (document.getElementById('subTxType')?.value === 'rent') ? 0 : Number(document.getElementById('subPrice').value || 4),
-        monthlyRent: (document.getElementById('subTxType')?.value === 'rent') ? Number(document.getElementById('subMonthlyRent').value || 0) : 0,
-        depositMonths: (document.getElementById('subTxType')?.value === 'rent') ? Number(document.getElementById('subDepositMonths').value || 4) : 0,
-        leaseTermMonths: (document.getElementById('subTxType')?.value === 'rent') ? Number(document.getElementById('subLeaseTerm').value || 11) : 0,
-        furnishing: (document.getElementById('subTxType')?.value === 'rent') ? (document.getElementById('subFurnishing').value || 'Semi-Furnished') : '',
-        reraId: document.getElementById('subRera').value.trim(),
-        facing: document.getElementById('subFacing').value,
-        ocReady: document.getElementById('subOc').value === '1',
-        photo: document.getElementById('subPhoto').value.trim() || sellerUploadedMedia[0] || '',
-        photos: [...(document.getElementById('subPhoto').value.trim() ? [document.getElementById('subPhoto').value.trim()] : []), ...sellerUploadedMedia],
-        videoUrl: document.getElementById('subVideo').value.trim(),
-        status: 'pending'
+
+    function openBrokerClientEditor(id) {
+      const c = state.customers.find(x => x.id === id) || { id: 'c_' + Date.now(), name: '', budgetCr: 10, minBhk: 3, minCarpet: 1100, locations: ['Bandra West'], facings: ['East'], jodiPreference: 'Open to Jodi', jodiPreferredConfigs: [] };
+      document.getElementById('bcId').value = c.id;
+      document.getElementById('bcName').value = c.name || '';
+      document.getElementById('bcBudget').value = c.budgetCr ?? 10;
+      document.getElementById('bcMinBhk').value = c.minBhk ?? 3;
+      document.getElementById('bcMinCarpet').value = c.minCarpet ?? 1100;
+      document.getElementById('bcLocations').value = (c.locations || []).join(', ');
+      document.getElementById('bcFacings').value = (c.facings || []).join(', ');
+      document.getElementById('bcJodiPref').value = c.jodiPreference || 'Open to Jodi';
+      document.getElementById('bcJodiConfigs').value = (c.jodiPreferredConfigs || []).join(', ');
+      document.getElementById('bcJodiCombined').checked = !!c.jodiRequireCombined;
+      document.getElementById('bcOcOnly').checked = !!c.ocOnly;
+      document.getElementById('bcChequePct').value = c.chequePct ?? 85;
+      document.getElementById('bcCashPct').value = c.cashPct ?? 15;
+      document.getElementById('brokerClientModal').classList.add('open');
+    }
+
+    function saveBrokerClientEditor() {
+      const id = document.getElementById('bcId').value || ('c_' + Date.now());
+      const updated = {
+        id, name: document.getElementById('bcName').value.trim() || 'Buyer Mandate',
+        budgetCr: Number(document.getElementById('bcBudget').value || 10),
+        minBhk: Number(document.getElementById('bcMinBhk').value || 2),
+        minCarpet: Number(document.getElementById('bcMinCarpet').value || 0),
+        locations: document.getElementById('bcLocations').value.split(',').map(s => s.trim()).filter(Boolean),
+        facings: document.getElementById('bcFacings').value.split(',').map(s => s.trim()).filter(Boolean),
+        jodiPreference: document.getElementById('bcJodiPref').value,
+        jodiPreferredConfigs: document.getElementById('bcJodiConfigs').value.split(',').map(s => s.trim()).filter(Boolean),
+        jodiRequireCombined: !!document.getElementById('bcJodiCombined').checked,
+        ocOnly: !!document.getElementById('bcOcOnly').checked,
+        chequePct: Number(document.getElementById('bcChequePct').value || 0),
+        cashPct: Number(document.getElementById('bcCashPct').value || 0)
       };
-      state.submissions.unshift(sub);
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Seller/Builder', action: 'Submitted Listing', detail: sub.title });
-      saveState(); syncPayloadToSheet('submitSellerListing', { submission: sub });
-      const wa = encodeURIComponent(`ABC Homes Dossier Ref: ${sub.id} | ${sub.title} (${sub.location}) | ₹${sub.priceCr} Cr`);
-      document.getElementById('subReceipt').innerHTML = `
-        <div class="card" style="background:#f0fdf4; border-color:#bbf7d0; margin-bottom:0;">
-          <strong>Dossier Logged:</strong> <code>${sub.id}</code> —
-          <a href="https://wa.me/?text=${wa}" target="_blank" rel="noopener">Share WhatsApp Summary</a>
-        </div>`;
-      toast('Submitted to Broker Queue.');
+      const idx = state.customers.findIndex(x => x.id === id);
+      if (idx >= 0) state.customers[idx] = updated; else state.customers.push(updated);
+      saveState(); syncPayloadToSheet('upsertCustomer', { customer: updated }); closeModal('brokerClientModal'); render(); toast('Buyer profile saved.');
     }
 
-    document.addEventListener('keydown', e => {
-      if (!document.getElementById('lightboxModal').classList.contains('open')) return;
-      if (e.key === 'Escape') closeModal('lightboxModal');
-      if (e.key === 'ArrowRight') stepGallery(1);
-      if (e.key === 'ArrowLeft') stepGallery(-1);
-    });
-
-    let activeBrochureListing = null;
-
-    function openBrochureModal(listingId) {
-      const lst = state.listings.find(x => x.id === listingId);
-      if (!lst) return;
-      activeBrochureListing = lst;
-      renderBrochurePreview();
-      document.getElementById('brochureModal').classList.add('open');
+    function syncFundingSplit(source, prefix) {
+      const chq = document.getElementById(prefix + 'ChequePct'), csh = document.getElementById(prefix + 'CashPct');
+      const v = Math.max(0, Math.min(100, Number(source === 'cheque' ? chq.value : csh.value) || 0));
+      chq.value = source === 'cheque' ? v : 100 - v;
+      csh.value = source === 'cash' ? v : 100 - v;
     }
 
-    function buildBrochureHtmlDoc(lst) {
-      const brand = (document.getElementById('brBrand')?.value || 'ABC HOMES · HANDPICKED').trim();
-      const quote = (document.getElementById('brQuote')?.value || '').trim();
-      const author = (document.getElementById('brAuthor')?.value || '').trim();
-      const connRaw = (document.getElementById('brConn')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
-      const club = Number(document.getElementById('brClub')?.value || 472000);
-      const maint = Number(document.getElementById('brMaint')?.value || 20029);
-      const loc = state.locations.find(l => l.name === lst.location) || {};
-      const photos = lst.photos?.length ? lst.photos : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80'];
-      const priceCr = Number(lst.priceCr || 0);
-      const stampEst = (priceCr * 0.06).toFixed(2);
-      const regEst = '33,000';
-      const socEst = '15,000';
-      const area = Number(lst.area || 1000);
-      const roomRows = [
-        ['Living & Dining', Math.round(area * 0.28)],
-        ['Master Suite 1', Math.round(area * 0.19)],
-        ['Bedroom 2', Math.round(area * 0.14)],
-        ['Bedroom 3 (if applicable)', Math.round(area * 0.12)],
-        ['Kitchen & Dry Utility', Math.round(area * 0.09)],
-        ['Baths & Passage (est.)', Math.round(area * 0.18)]
-      ];
-      const connHtml = connRaw.map(item => {
-        const parts = item.split('@');
-        return `<div class="tile"><div class="t-lbl">${parts[0] || item}</div><div class="t-val">${parts[1] || 'Nearby'}</div></div>`;
-      }).join('');
-
-      return `
-        <div class="br-page" style="background:linear-gradient(135deg,#0c1f33 0%,#16334f 65%,#0e8a7d 100%); color:#fff; border:none;">
-          <div class="pill teal" style="margin-bottom:14px;">${brand} · FAIR PRICE · LEGALLY ASSURED</div>
-          <h1 style="font-size:34px; margin:0 0 8px;">${lst.title}</h1>
-          <div style="font-size:15px; color:#cbd5e1; margin-bottom:20px;">${lst.location} · ${lst.bhk} BHK · Floor ${lst.floor} · ${lst.facing} Facing · ${area} sq.ft.</div>
-          <img src="${photos[0]}" style="width:100%; height:260px; object-fit:cover; border-radius:14px; margin-bottom:20px;" />
-          <blockquote style="margin:0; padding:16px 18px; border-left:4px solid var(--gold); background:rgba(255,255,255,0.08); border-radius:10px;">
-            <div style="font-size:15px; font-style:italic;">"${quote}"</div>
-            <div style="font-size:12px; color:#e2e8f0; margin-top:6px;">— ${author}</div>
-          </blockquote>
-        </div>
-
-        <div class="br-page">
-          <div class="pill" style="margin-bottom:8px;">02 · HANDPICKED JOURNEY &amp; ABOUT</div>
-          <h2 style="margin:0 0 10px;">Why ${lst.title}</h2>
-          <p class="muted" style="font-size:14px;">Thoughtfully planned ${lst.bhk} BHK residence in ${lst.location} (${lst.facing} orientation). ${VASTU_NOTES[lst.facing] || ''} ${loc.commute ? 'Commute: ' + loc.commute + '.' : ''}</p>
-          <div class="tiles-3">
-            <div class="tile"><div class="t-lbl">Legal Diligence</div><div class="t-val">RERA ${lst.reraId || 'Verified'}</div></div>
-            <div class="tile"><div class="t-lbl">Occupancy Status</div><div class="t-val">${lst.ocReady ? 'Ready OC' : 'Under Construction'}</div></div>
-            <div class="tile"><div class="t-lbl">Parking</div><div class="t-val">${lst.parking || 2} Covered</div></div>
-          </div>
-          <h3 style="margin:16px 0 8px;">End-to-End Transaction Roadmap</h3>
-          <div class="grid-2">
-            <div class="tile"><strong>1. Discovery (You Are Here)</strong><div class="muted">Shortlist, Vastu review &amp; all-in cost sheet.</div></div>
-            <div class="tile"><strong>2. Token &amp; MoU</strong><div class="muted">Title check, society NOC &amp; loan sanction.</div></div>
-            <div class="tile"><strong>3. Stamp Duty &amp; Registration</strong><div class="muted">Guided sub-registrar slot &amp; handover.</div></div>
-            <div class="tile"><strong>4. Move-In Ready</strong><div class="muted">Share certificate transfer &amp; keys.</div></div>
-          </div>
-        </div>
-
-        <div class="br-page">
-          <div class="pill" style="margin-bottom:8px;">03 · CONNECTIVITY, LIFESTYLE &amp; GALLERY</div>
-          <h2 style="margin:0 0 10px;">Neighborhood &amp; Amenities</h2>
-          <div class="tiles-3" style="margin-bottom:14px;">${connHtml || '<div class="tile"><div class="t-lbl">Prime Access</div><div class="t-val">Central Mumbai</div></div>'}</div>
-          <div class="chips" style="margin-bottom:14px;">
-            <span class="chip active">Clubhouse</span><span class="chip active">Swimming Pool</span><span class="chip active">Gymnasium</span>
-            <span class="chip active">Sky Garden</span><span class="chip active">Sports Courts</span><span class="chip active">Kids Play Area</span>
-          </div>
-          <div class="grid-2">
-            ${photos.slice(0,2).map(p => `<img src="${p}" style="width:100%; height:200px; object-fit:cover; border-radius:12px;" />`).join('')}
-          </div>
-        </div>
-
-        <div class="br-page">
-          <div class="pill" style="margin-bottom:8px;">04 · AREA SCHEDULE &amp; TRANSPARENT PRICING</div>
-          <h2 style="margin:0 0 12px;">Indicative Room Schedule &amp; All-In Cost</h2>
-          <div class="grid-2">
-            <div>
-              <table class="num-tab">
-                <thead><tr><th>Space</th><th>Est. sq.ft.</th></tr></thead>
-                <tbody>${roomRows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody>
-              </table>
-              ${lst.floorPlanUrl ? `<img src="${lst.floorPlanUrl}" style="width:100%; max-height:170px; object-fit:contain; margin-top:10px; border-radius:8px;" />` : ''}
-            </div>
-            <div class="card" style="margin-bottom:0; background:#f8fafc;">
-              <div class="muted">Agreement Value</div>
-              <div class="price num-tab" style="font-size:28px;">₹${priceCr.toFixed(2)} Cr</div>
-              <table class="num-tab" style="margin-top:10px;">
-                <tbody>
-                  <tr><td>Est. Stamp Duty (6%)</td><td>₹${stampEst} Cr</td></tr>
-                  <tr><td>Registration (one-time)</td><td>₹${regEst}</td></tr>
-                  <tr><td>Society Transfer</td><td>₹${socEst}</td></tr>
-                  <tr><td>Clubhouse (one-time)</td><td>${formatINR(club)}</td></tr>
-                  <tr><td>Maintenance (monthly)</td><td>${formatINR(maint)}</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
+    function openValuationModal() {
+      const sel = document.getElementById('valLocation');
+      sel.innerHTML = state.locations.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+      computeValuation(); document.getElementById('valuationModal').classList.add('open');
+    }
+    function computeValuation() {
+      const loc = normalizeLocality(state.locations.find(l => l.id === document.getElementById('valLocation').value) || state.locations[0]);
+      const age = Number(document.getElementById('valAge').value || 0);
+      const areaRaw = Number(document.getElementById('valArea').value || 0);
+      const area = document.getElementById('valAreaType').value === 'builtup' ? areaRaw * 1.15 : areaRaw;
+      const info = getAgeBandRate(loc, age);
+      const eff = info.rate * (document.getElementById('valFloor').value === 'high' ? 1.06 : 1.0);
+      const est = area * eff;
+      document.getElementById('valBaseRate').textContent = formatINR(info.baseRate) + '/sf';
+      document.getElementById('valAgeRule').textContent = `${info.band} yrs · ${Number(info.rule.value).toFixed(2)}×`;
+      document.getElementById('valEffRate').textContent = formatINR(eff) + '/sf';
+      document.getElementById('valEstimateRange').textContent = `₹${((est*0.94)/1e7).toFixed(2)} Cr – ₹${((est*1.06)/1e7).toFixed(2)} Cr`;
     }
 
+    function openCostSheetModal(priceCr) {
+      if (priceCr) document.getElementById('csPrice').value = Number(priceCr).toFixed(2);
+      computeCostSheet(); document.getElementById('costSheetModal').classList.add('open');
+    }
+    function computeCostSheet() {
+      const price = Number(document.getElementById('csPrice').value || 0);
+      const gst = document.getElementById('csType').value === 'uc' ? 0.05 : 0;
+      const stamp = Number(document.getElementById('csStamp').value || 6) / 100;
+      const brok = Number(document.getElementById('csBrok').value || 2) / 100;
+      const ltv = Number(document.getElementById('csLtv').value || 70) / 100;
+      const rateM = Number(document.getElementById('csRate').value || 8.6) / 1200;
+      const n = Number(document.getElementById('csYears').value || 20) * 12;
+      const allInCr = price * (1 + gst + stamp + 0.003 + brok) + 0.08;
+      const loanCr = price * ltv;
+      const emi = rateM > 0 ? (loanCr * 1e7 * rateM * Math.pow(1 + rateM, n)) / (Math.pow(1 + rateM, n) - 1) : 0;
+      document.getElementById('csTotal').textContent = `₹${allInCr.toFixed(2)} Cr`;
+      document.getElementById('csDown').textContent = `₹${Math.max(0, allInCr - loanCr).toFixed(2)} Cr`;
+      document.getElementById('csEmi').textContent = formatINR(emi) + '/mo';
+    }
+
+    function openLightbox(id) {
+      const lst = state.listings.find(x => x.id === id); if (!lst) return;
+      lbListing = lst; lbIdx = 0; renderLightbox(); document.getElementById('lightboxModal').classList.add('open');
+    }
+    function stepGallery(d) { if (!lbListing?.photos?.length) return; lbIdx = (lbIdx + d + lbListing.photos.length) % lbListing.photos.length; renderLightbox(); }
+    function renderLightbox() {
+      const lst = lbListing;
+      document.getElementById('lbTitle').textContent = `${lst.title} · ${lst.location}`;
+      document.getElementById('lbContent').innerHTML = `<img src="${lst.photos?.[lbIdx]||''}" style="width:100%; max-height:360px; object-fit:cover; border-radius:12px;" /><p class="muted">${lst.isJodi ? `Jodi: ${esc(lst.jodiConfig)} (${esc(lst.jodiStatus)}) · ` : ''}${esc(lst.facing)} · ${esc(VASTU_NOTES[lst.facing]||'')}</p>`;
+    }
+
+    function openInquiryModal(id) {
+      const lst = state.listings.find(x => x.id === id);
+      document.getElementById('inqListingId').value = id;
+      document.getElementById('inqTitle').textContent = `Inquire — ${lst ? lst.title : 'Mandate'}`;
+      document.getElementById('inquiryModal').classList.add('open');
+    }
+    function submitInquiry() {
+      const inq = {
+        id: 'inq_' + Date.now(),
+        listingId: document.getElementById('inqListingId').value,
+        buyerName: document.getElementById('inqName').value.trim() || 'Buyer',
+        type: document.getElementById('inqType').value,
+        phone: document.getElementById('inqPhone').value.trim(),
+        note: document.getElementById('inqNote').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      state.inquiries.unshift(inq); saveState(); closeModal('inquiryModal'); toast('Inquiry logged.');
+    }
+
+    function toggleCompare(id) {
+      if (compareIds.has(id)) compareIds.delete(id);
+      else if (compareIds.size >= 3) return toast('Compare up to 3 properties.');
+      else compareIds.add(id);
+      renderCompareBar(); render();
+    }
+    function clearCompare() { compareIds.clear(); renderCompareBar(); render(); }
+    function renderCompareBar() {
+      document.getElementById('compareBar').classList.toggle('show', compareIds.size > 0);
+      document.getElementById('compareCount').textContent = `${compareIds.size} selected`;
+    }
+    function openCompareModal() {
+      const items = state.listings.filter(l => compareIds.has(l.id));
+      document.getElementById('compareBody').innerHTML = `<table><thead><tr><th>Metric</th>${items.map(i=>`<th>${esc(i.title)}</th>`).join('')}</tr></thead><tbody><tr><td>Jodi</td>${items.map(i=>`<td>${i.isJodi?esc(i.jodiConfig||'Yes'):'No'}</td>`).join('')}</tr><tr><td>Price</td>${items.map(i=>`<td>₹${Number(i.priceCr).toFixed(2)} Cr</td>`).join('')}</tr><tr><td>Area</td>${items.map(i=>`<td>${i.area} sf</td>`).join('')}</tr></tbody></table>`;
+      document.getElementById('compareModal').classList.add('open');
+    }
+    function openPitchDeckModal() {
+      const items = state.listings.filter(l => compareIds.has(l.id));
+      document.getElementById('pitchBody').innerHTML = `<div class="grid-2">` + items.map(i => `<div class="card"><h3>${esc(i.title)}</h3><div class="muted">${esc(i.location)} · ${i.isJodi?`Jodi ${esc(i.jodiConfig)} · `:''}${i.area} sf</div><div class="price">₹${Number(i.priceCr).toFixed(2)} Cr</div></div>`).join('') + `</div>`;
+      document.getElementById('pitchModal').classList.add('open');
+    }
+
+    function openBrochureModal(id) { activeBrochureListing = state.listings.find(x => x.id === id); renderBrochurePreview(); document.getElementById('brochureModal').classList.add('open'); }
     function renderBrochurePreview() {
       if (!activeBrochureListing) return;
-      document.getElementById('brochureCanvas').innerHTML = buildBrochureHtmlDoc(activeBrochureListing);
+      const q = document.getElementById('brQuote')?.value || '';
+      document.getElementById('brochureCanvas').innerHTML = `<div class="br-page"><h2>${esc(activeBrochureListing.title)}</h2><p class="muted">${activeBrochureListing.isJodi ? `Jodi ${esc(activeBrochureListing.jodiConfig)} · ` : ''}${activeBrochureListing.area} sq.ft. · ₹${Number(activeBrochureListing.priceCr).toFixed(2)} Cr</p><blockquote>"${esc(q)}"</blockquote></div>`;
     }
-
-    function printBrochure() {
-      document.body.classList.add('printing-brochure');
-      window.print();
-      setTimeout(() => document.body.classList.remove('printing-brochure'), 500);
-    }
-
     function downloadBrochureHtml() {
       if (!activeBrochureListing) return;
-      const bodyHtml = buildBrochureHtmlDoc(activeBrochureListing);
-      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${activeBrochureListing.title} — Brochure</title><style>body{font-family:system-ui,sans-serif;max-width:920px;margin:24px auto;color:#112031}.br-page{border:1px solid #e1e8ef;border-radius:16px;padding:28px;margin-bottom:24px;page-break-after:always}.tiles-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#f8fafc;border:1px solid #e1e8ef;border-radius:10px;padding:12px}.t-lbl{font-size:11px;color:#5a6b7d;font-weight:700;text-transform:uppercase}.t-val{font-size:16px;font-weight:800}.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#ccfbf1;color:#0a685e}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:5px 11px;border-radius:999px;background:#0e8a7d;color:#fff;font-size:12px;font-weight:600}.price{font-size:24px;font-weight:800}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #e1e8ef;text-align:left}</style></head><body>${bodyHtml}</body></html>`;
-      const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = (activeBrochureListing.title || 'property').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-brochure.html';
-      a.click();
-      toast('Brochure HTML downloaded.');
+      const blob = new Blob([`<!DOCTYPE html><html><body>${document.getElementById('brochureCanvas').innerHTML}</body></html>`], { type: 'text/html' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'brochure.html'; a.click();
     }
 
-    function render() {
-      renderHeaderKpis(); renderCompareBar();
-      const root = document.getElementById('appRoot');
-      const h = location.hash || '#/broker';
-      if (h.startsWith('#/sell')) return renderSellerIntake(root);
-      if (h.startsWith('#/client')) {
-        const cust = getCurrentCustomer();
-        if (activeClientId !== cust.id) applyCustomerToFilters(cust);
-        return renderClientView(root);
-      }
-      return renderBrokerPortal(root);
-    }
-
-    // --- Canonical Portal Merged Helpers: Image Compression, WhatsApp Parser, CSV Export ---
-    let draftUploadedMedia = [];
-    let sellerUploadedMedia = [];
-    let waDraft = [];
-    const WA_SAMPLE = '3 BHK in Rustomjee Seasons, Bandra West | 1282 sq.ft | 8.42 Cr | Sea View | Vastu Yes | Direct mandate\n---\n2 BHK in Ekta Tripolis, Goregaon West | 860 sq.ft | 3.15 Cr | East | Vastu Yes';
-
-    function compressImageFile(file, maxW = 900, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleDraftPhotoUpload(files, isSeller) {
-      const target = isSeller ? sellerUploadedMedia : draftUploadedMedia;
-      for (const f of files) {
-        target.push(await compressImageFile(f));
-      }
-      renderMediaStrip(isSeller ? 'subPhotoPreview' : 'newPhotoPreview', target, isSeller);
-      toast(`${files.length} photo(s) compressed & attached.`);
-    }
-
-    function renderMediaStrip(elId, arr, isSeller) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.innerHTML = arr.map((src, i) => `
-        <div class="media-thumb">
-          <img src="${src}" alt="upload" />
-          <button type="button" onclick="removeUploadedMedia(${i}, ${isSeller})">×</button>
-        </div>
-      `).join('');
-    }
-
-    function removeUploadedMedia(idx, isSeller) {
-      const target = isSeller ? sellerUploadedMedia : draftUploadedMedia;
-      target.splice(idx, 1);
-      renderMediaStrip(isSeller ? 'subPhotoPreview' : 'newPhotoPreview', target, isSeller);
-    }
-
-    function openWaModal() {
-      document.getElementById('waModal').classList.add('open');
-      if (!document.getElementById('waRawInput').value) {
-        document.getElementById('waRawInput').value = WA_SAMPLE;
-      }
-    }
-
-    function loadWaSamples() {
-      document.getElementById('waRawInput').value = WA_SAMPLE;
-    }
-
+    function openWaModal() { document.getElementById('waModal').classList.add('open'); if (!document.getElementById('waRawInput').value) loadWaSamples(); }
+    function loadWaSamples() { document.getElementById('waRawInput').value = '3+3 Jodi BHK in Worli | 3200 sq.ft | 21.5 Cr | Combined | Sea View'; }
     function parseWaInput() {
       const blocks = (document.getElementById('waRawInput').value || '').split(/\n\s*---\s*\n|\n+/).map(s => s.trim()).filter(Boolean);
-      const locNames = state.locations.map(l => l.name);
       waDraft = blocks.map((b, i) => {
-        const isRent = /\brent|lease|l\s*\/\s*m|\/mo\b/i.test(b);
-        const rentNum = Number((b.match(/(\d+(?:\.\d+)?)\s*(?:lakh|lac|l)\b/i) || [])[1] || 0) * 100000
-          || Number((b.match(/(?:rent|rs\.?|₹)\s*(\d{5,7})/i) || [])[1] || 0) || (isRent ? 150000 : 0);
-        const cr = isRent ? 0 : Number((b.match(/(\d+(?:\.\d+)?)\s*cr/i) || [])[1] || 4.5);
-        const sq = Number((b.match(/(\d{3,4})\s*(?:sq|sf)/i) || [])[1] || 1100);
-        const bhk = Number((b.match(/(\d)\s*bhk/i) || [])[1] || 3);
-        const matchedLoc = locNames.find(name => b.toLowerCase().includes(name.toLowerCase())) || (locNames[0] || 'Bandra West');
-        const facing = /sea\s*view/i.test(b) ? 'Sea View' : (/garden/i.test(b) ? 'Garden' : (/north/i.test(b) ? 'North' : (/west/i.test(b) ? 'West' : 'East')));
-        const cobroke = /multi|co[\s-]*brok/i.test(b) ? 1 : 0;
+        const jodiMatch = b.match(/\b([2-5]\s*\+\s*[2-5])\b/);
+        const isJodi = Boolean(jodiMatch) || /\bjodi|adjacent|combined|convertible\b/i.test(b);
         return {
-          id: 'lst_wa_' + Date.now() + '_' + i,
-          title: b.split('|')[0].trim().slice(0, 48) || 'WhatsApp Imported Mandate',
-          location: matchedLoc,
-          transactionType: isRent ? 'rent' : 'buy',
-          bhk, area: sq, floor: 10, age: 5, priceCr: cr,
-          monthlyRent: isRent ? rentNum : 0, depositMonths: isRent ? 4 : 0, leaseTermMonths: isRent ? 11 : 0, furnishing: isRent ? 'Semi-Furnished' : '',
-          brokeragePct: 2, cobrokePct: cobroke, ocReady: true,
-          mandateExpiry: '2027-06-30', facing, parking: 1,
-          photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60'],
-          videoUrl: '', status: 'active'
+          id: 'lst_wa_' + Date.now() + '_' + i, transactionType: 'buy',
+          title: b.split('|')[0].trim().slice(0, 48) || 'WhatsApp Mandate',
+          location: state.locations[0]?.name || 'Bandra West',
+          bhk: Number((b.match(/(\d)\s*bhk/i)||[])[1] || (isJodi ? 6 : 3)),
+          area: Number((b.match(/(\d{3,4})\s*(?:sq|sf)/i)||[])[1] || 1200),
+          isJodi, jodiConfig: jodiMatch ? jodiMatch[1].replace(/\s+/g,'') + ' BHK' : (isJodi ? 'Custom' : ''),
+          jodiStatus: /adjacent|convertible/i.test(b) ? 'Adjacent – Convertible' : (isJodi ? 'Combined' : 'Single Unit'),
+          floor: 12, age: 5, priceCr: Number((b.match(/(\d+(?:\.\d+)?)\s*cr/i)||[])[1] || 6.5),
+          facing: /sea\s*view/i.test(b) ? 'Sea View' : 'East', brokeragePct: 2, ocReady: true,
+          photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=60'], status: 'active'
         };
       });
       document.getElementById('waPreviewWrap').style.display = 'block';
-      document.getElementById('waPreviewBody').innerHTML = waDraft.map(r =>
-        `<tr><td><strong>${r.title}</strong></td><td>${r.location}</td><td>${r.area} sf</td><td>₹${r.priceCr.toFixed(2)} Cr</td><td>${r.facing}</td></tr>`
-      ).join('');
+      document.getElementById('waPreviewBody').innerHTML = waDraft.map(r => `<tr><td>${esc(r.title)}</td><td>${r.isJodi?`Jodi ${esc(r.jodiConfig)}`:'Single'}</td><td>${esc(r.location)}</td><td>${r.area} sf</td><td>₹${r.priceCr.toFixed(2)} Cr</td></tr>`).join('');
     }
-
     function confirmWaImport() {
       if (!waDraft.length) parseWaInput();
-      if (!waDraft.length) return toast('No listings to import.');
+      if (!waDraft.length) return toast('Nothing to import.');
       state.listings.unshift(...waDraft);
-      state.auditLog.push({ at: new Date().toISOString(), actor: 'Broker', action: 'WhatsApp Import', detail: `${waDraft.length} listing(s)` });
-      waDraft = [];
-      saveState();
-      syncAllToSheet();
-      closeModal('waModal');
-      render();
-      toast('Imported WhatsApp listing(s) into Mandates.');
+      waDraft.forEach(l => syncPayloadToSheet('upsertListing', { listing: l }));
+      waDraft = []; saveState(); closeModal('waModal'); render(); toast('Imported WhatsApp mandate(s).');
     }
 
     function exportListingsCsv() {
-      const cols = ['id','transactionType','title','location','bhk','area','floor','age','priceCr','monthlyRent','depositMonths','leaseTermMonths','furnishing','facing','ocReady','brokeragePct','cobrokePct','reraId','mandateExpiry'];
-      const csv = [cols.join(',')].concat(
-        state.listings.map(l => cols.map(c => JSON.stringify(l[c] ?? '')).join(','))
-      ).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'abc_homes_mandates.csv';
-      a.click();
-      toast('Exported mandates CSV.');
+      const cols = ['id','transactionType','title','location','bhk','area','isJodi','jodiConfig','jodiStatus','combinedCarpetArea','priceCr','monthlyRent','facing'];
+      const csv = [cols.join(',')].concat(state.listings.map(l => cols.map(c => JSON.stringify(l[c] ?? '')).join(','))).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'abc_homes_mandates.csv'; a.click();
     }
 
     function toggleNewListingTxFields() {
       const isRent = document.getElementById('newTxType')?.value === 'rent';
       document.getElementById('newPriceWrap').style.display = isRent ? 'none' : '';
-      ['newRentWrap','newDepositWrap','newLeaseWrap','newFurnishWrap'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.style.display = isRent ? '' : 'none';
-      });
+      document.getElementById('newRentWrap').style.display = isRent ? '' : 'none';
     }
-    function toggleSellerTxFields() {
-      const isRent = document.getElementById('subTxType')?.value === 'rent';
-      document.getElementById('subPriceWrap').style.display = isRent ? 'none' : '';
-      ['subRentWrap','subDepositWrap','subLeaseWrap','subFurnishWrap'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.style.display = isRent ? '' : 'none';
-      });
+
+    function renderSellerIntake(root) {
+      root.innerHTML = `<div class="card" style="max-width:720px; margin:0 auto;"><h2 style="margin-top:0;">Seller / Builder Mandate Intake</h2><div class="grid-2"><div><label>Title</label><input id="subTitle" placeholder="Worli Jodi 3+3 BHK" /></div><div><label>Locality</label><select id="subLoc">${state.locations.map(l=>`<option>${l.name}</option>`).join('')}</select></div><div><label>Carpet Area</label><input id="subArea" type="number" value="2400" /></div><div><label>Price (₹ Cr)</label><input id="subPrice" type="number" step="0.1" value="16.5" /></div><div><label style="display:inline-flex; gap:6px;"><input type="checkbox" id="subIsJodi" style="width:auto;" /> Jodi Apartment</label></div><div><label>Jodi Config</label><select id="subJodiConfig">${state.associations.jodiConfigs.map(c=>`<option>${c}</option>`).join('')}</select></div></div><button style="margin-top:12px;" onclick="submitSellerForm()">Submit for Approval</button><div id="subReceipt"></div></div>`;
+    }
+    function submitSellerForm() {
+      const isJodi = !!document.getElementById('subIsJodi').checked;
+      const sub = { id: 'sub_' + Date.now(), transactionType: 'buy', title: document.getElementById('subTitle').value.trim() || 'Seller Submission', location: document.getElementById('subLoc').value, bhk: isJodi ? 6 : 3, area: Number(document.getElementById('subArea').value || 1200), floor: 16, age: 4, isJodi, jodiConfig: isJodi ? document.getElementById('subJodiConfig').value : '', jodiStatus: isJodi ? 'Combined' : 'Single Unit', priceCr: Number(document.getElementById('subPrice').value || 8), facing: 'Sea View', ocReady: true, status: 'pending' };
+      state.submissions.unshift(sub); saveState(); syncPayloadToSheet('submitSellerListing', { submission: sub });
+      document.getElementById('subReceipt').innerHTML = `<div class="card" style="margin-top:10px; background:#f0fdf4;">Logged: <code>${sub.id}</code></div>`;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('lightboxModal').classList.contains('open')) closeModal('lightboxModal');
+    });
+
+    function render() {
+      renderHeaderKpis(); renderCompareBar();
+      const root = document.getElementById('appRoot'), h = location.hash || '#/broker';
+      if (h.startsWith('#/sell')) return renderSellerIntake(root);
+      if (h.startsWith('#/client')) return renderClientView(root);
+      return renderBrokerPortal(root);
     }
 
     window.addEventListener('hashchange', render);
     render();
-    if (getEffectiveScriptUrl(cfg)) {
-      pullFromSheet(true);
-    }
+    if (cfg.scriptUrl) pullFromSheet(true);
   </script>
 </body>
 </html>
