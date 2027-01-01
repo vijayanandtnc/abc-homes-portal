@@ -376,8 +376,26 @@
       },
       locations: [
         normalizeLocality({ id: 'loc_bandra_w', name: 'Bandra West', zone: 'Western Suburbs', baseRate: 48000, metro: 'Bandra Station / Coastal Rd', commute: '12 min to Sea Link' }),
+        normalizeLocality({ id: 'loc_bandra_e', name: 'Bandra East', zone: 'Western Suburbs', baseRate: 41000, metro: 'BKC Metro / Bandra Terminus', commute: '5 min to BKC' }),
+        normalizeLocality({ id: 'loc_khar_w', name: 'Khar West', zone: 'Western Suburbs', baseRate: 45500, metro: 'Khar Rd Station / Linking Rd', commute: '14 min to Sea Link' }),
+        normalizeLocality({ id: 'loc_santacruz_w', name: 'Santacruz West', zone: 'Western Suburbs', baseRate: 42000, metro: 'Santacruz Metro / SV Rd', commute: '15 min to BKC' }),
+        normalizeLocality({ id: 'loc_juhu', name: 'Juhu', zone: 'Western Suburbs', baseRate: 52000, metro: 'DN Nagar Metro', commute: '15 min to BKC' }),
+        normalizeLocality({ id: 'loc_andheri_w', name: 'Andheri West', zone: 'Western Suburbs', baseRate: 36500, metro: 'Metro Line 2A / DN Nagar', commute: '18 min to Mindspace' }),
+        normalizeLocality({ id: 'loc_andheri_e', name: 'Andheri East', zone: 'Western Suburbs', baseRate: 28500, metro: 'Metro Line 1 / WEH', commute: '10 min to SEEPZ / MIDC' }),
         normalizeLocality({ id: 'loc_goregaon_w', name: 'Goregaon West', zone: 'Western Suburbs', baseRate: 26500, metro: 'Metro Line 2A', commute: '22 min to Mindspace' }),
-        normalizeLocality({ id: 'loc_worli', name: 'Worli', zone: 'Island City', baseRate: 58000, metro: 'Aqua Line Worli', commute: '10 min to BKC' })
+        normalizeLocality({ id: 'loc_goregaon_e', name: 'Goregaon East', zone: 'Western Suburbs', baseRate: 27500, metro: 'Goregaon Station / WEH', commute: '12 min to NESCO IT Park' }),
+        normalizeLocality({ id: 'loc_malad_w', name: 'Malad West', zone: 'Western Suburbs', baseRate: 24500, metro: 'Metro Line 2A / Link Rd', commute: '20 min to Mindspace' }),
+        normalizeLocality({ id: 'loc_kandivali_w', name: 'Kandivali West', zone: 'Western Suburbs', baseRate: 22500, metro: 'Metro Line 2A', commute: '28 min to BKC' }),
+        normalizeLocality({ id: 'loc_borivali_w', name: 'Borivali West', zone: 'Western Suburbs', baseRate: 23500, metro: 'Metro Line 2A / 7 Interchange', commute: '32 min to Goregaon' }),
+        normalizeLocality({ id: 'loc_worli', name: 'Worli', zone: 'Island City', baseRate: 58000, metro: 'Aqua Line Worli', commute: '10 min to BKC' }),
+        normalizeLocality({ id: 'loc_lower_parel', name: 'Lower Parel', zone: 'Island City', baseRate: 46000, metro: 'Lower Parel Monorail / Metro', commute: '12 min to Nariman Point' }),
+        normalizeLocality({ id: 'loc_mahalaxmi', name: 'Mahalaxmi', zone: 'Island City', baseRate: 54000, metro: 'Aqua Line Mahalaxmi', commute: '15 min to Fort' }),
+        normalizeLocality({ id: 'loc_prabhadevi', name: 'Prabhadevi', zone: 'Island City', baseRate: 51000, metro: 'Siddhivinayak Metro / Sea Link', commute: '8 min to Worli' }),
+        normalizeLocality({ id: 'loc_colaba', name: 'Colaba', zone: 'Island City', baseRate: 56000, metro: 'Cuffe Parade / Colaba Aqua Line', commute: '10 min to Nariman Point' }),
+        normalizeLocality({ id: 'loc_powai', name: 'Powai', zone: 'Central Suburbs', baseRate: 29500, metro: 'Aqua Line SEEPZ', commute: '18 min to BKC' }),
+        normalizeLocality({ id: 'loc_ghatkopar_e', name: 'Ghatkopar East', zone: 'Central Suburbs', baseRate: 25500, metro: 'Metro Line 1 / Central Line', commute: '20 min to BKC' }),
+        normalizeLocality({ id: 'loc_mulund_w', name: 'Mulund West', zone: 'Central Suburbs', baseRate: 22000, metro: 'LBS Marg / Eastern Express', commute: '30 min to Powai' }),
+        normalizeLocality({ id: 'loc_chembur', name: 'Chembur', zone: 'Harbour & Central', baseRate: 24000, metro: 'Monorail / Eastern Freeway', commute: '14 min to BKC' })
       ],
       listings: [
         {
@@ -388,11 +406,67 @@
           photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         },
         {
+          id: 'lst_bandra_e_1', transactionType: 'buy', title: 'BKC Annexe Executive 3BHK', location: 'Bandra East', bhk: 3, area: 1480,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 4, floor: 17, facing: 'East', priceCr: 7.2, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800002101', mandateExpiry: '2027-07-15', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_khar_w_1', transactionType: 'buy', title: 'Khar 16th Road Terrace 3BHK', location: 'Khar West', bhk: 3, area: 1510,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 6, floor: 11, facing: 'North', priceCr: 8.1, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800002455', mandateExpiry: '2027-08-10', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_santacruz_1', transactionType: 'buy', title: 'Santacruz Milan Subway 3BHK', location: 'Santacruz West', bhk: 3, area: 1360,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 8, floor: 10, facing: 'East', priceCr: 6.65, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800002890', mandateExpiry: '2027-06-20', cobrokePct: 0.5, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
           id: 'lst_jodi_1', transactionType: 'buy', title: 'Altamount Combined Jodi 3+3 BHK', location: 'Worli', bhk: 6, area: 3450,
           isJodi: true, jodiConfig: '3+3 BHK', jodiStatus: 'Combined', combinedCarpetArea: 3450,
           age: 4, floor: 24, facing: 'Sea View', priceCr: 22.5, brokeragePct: 2, ocReady: true,
           reraId: 'P51900007777', mandateExpiry: '2027-08-31', cobrokePct: 1, parking: 4,
           photos: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_jodi_2', transactionType: 'buy', title: 'Bandra Sky Jodi 2+2 BHK (Adjacent)', location: 'Bandra West', bhk: 4, area: 2380,
+          isJodi: true, jodiConfig: '2+2 BHK', jodiStatus: 'Adjacent – Convertible', combinedCarpetArea: 2380,
+          age: 3, floor: 18, facing: 'East', priceCr: 13.8, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800009911', mandateExpiry: '2027-09-15', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_jodi_3', transactionType: 'buy', title: 'Powai Lakefront Jodi 2+3 BHK', location: 'Powai', bhk: 5, area: 2760,
+          isJodi: true, jodiConfig: '2+3 BHK', jodiStatus: 'Combined', combinedCarpetArea: 2760,
+          age: 6, floor: 21, facing: 'Garden', priceCr: 10.6, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800004422', mandateExpiry: '2027-07-20', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_andheri_w_1', transactionType: 'buy', title: 'Lokhandwala Crest 3BHK', location: 'Andheri West', bhk: 3, area: 1490,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 5, floor: 22, facing: 'West', priceCr: 6.1, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800006101', mandateExpiry: '2027-10-01', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_jodi_andheri_w', transactionType: 'buy', title: 'Versova Sea-Link Jodi 2+3 BHK', location: 'Andheri West', bhk: 5, area: 2680,
+          isJodi: true, jodiConfig: '2+3 BHK', jodiStatus: 'Combined', combinedCarpetArea: 2680,
+          age: 3, floor: 28, facing: 'Sea View', priceCr: 11.4, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800006199', mandateExpiry: '2027-11-15', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_andheri_e_1', transactionType: 'buy', title: 'Chakala Metro Park 3BHK', location: 'Andheri East', bhk: 3, area: 1320,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 4, floor: 15, facing: 'East', priceCr: 4.35, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800006540', mandateExpiry: '2027-09-30', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         },
         {
           id: 'lst_2', transactionType: 'buy', title: 'Oshiwara Link Deck 2BHK', location: 'Goregaon West', bhk: 2, area: 860,
@@ -402,21 +476,186 @@
           photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         },
         {
+          id: 'lst_goregaon_e_1', transactionType: 'buy', title: 'Oberoi Enclave 4BHK Residence', location: 'Goregaon East', bhk: 4, area: 2240,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 6, floor: 26, facing: 'Garden', priceCr: 7.4, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800007011', mandateExpiry: '2027-08-18', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_malad_w_1', transactionType: 'buy', title: 'Evershine Mindspace 3BHK', location: 'Malad West', bhk: 3, area: 1290,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 7, floor: 16, facing: 'North', priceCr: 3.75, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800007412', mandateExpiry: '2027-07-10', cobrokePct: 0.5, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_kandivali_1', transactionType: 'buy', title: 'Mahavir Nagar Sky 2BHK', location: 'Kandivali West', bhk: 2, area: 920,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 5, floor: 14, facing: 'East', priceCr: 2.55, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800007822', mandateExpiry: '2027-06-05', cobrokePct: 0, parking: 1,
+          photos: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_borivali_1', transactionType: 'buy', title: 'IC Colony Canopy 3BHK', location: 'Borivali West', bhk: 3, area: 1340,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 3, floor: 20, facing: 'Garden', priceCr: 3.85, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800008109', mandateExpiry: '2027-12-01', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_3', transactionType: 'buy', title: 'Juhu Tara North-Light 4BHK (UC)', location: 'Juhu', bhk: 4, area: 2150,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 1, floor: 12, facing: 'North', priceCr: 14.2, brokeragePct: 2, ocReady: false,
+          reraId: 'P51800008821', mandateExpiry: '2027-11-30', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_4', transactionType: 'buy', title: 'Lower Parel Skyline 3BHK', location: 'Lower Parel', bhk: 3, area: 1560,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 11, floor: 29, facing: 'West', priceCr: 9.1, brokeragePct: 2, ocReady: true,
+          reraId: 'P51900003344', mandateExpiry: '2027-05-15', cobrokePct: 0.5, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_mahalaxmi_1', transactionType: 'buy', title: 'Racecourse Horizon 4BHK', location: 'Mahalaxmi', bhk: 4, area: 2480,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 5, floor: 34, facing: 'Sea View', priceCr: 17.6, brokeragePct: 2, ocReady: true,
+          reraId: 'P51900004120', mandateExpiry: '2027-09-10', cobrokePct: 1, parking: 3,
+          photos: ['https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_prabhadevi_1', transactionType: 'buy', title: 'Siddhivinayak Crest 3BHK', location: 'Prabhadevi', bhk: 3, area: 1640,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 6, floor: 25, facing: 'Sea View', priceCr: 10.9, brokeragePct: 2, ocReady: true,
+          reraId: 'P51900004618', mandateExpiry: '2027-08-22', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_colaba_1', transactionType: 'buy', title: 'Cuffe Parade Heritage 4BHK', location: 'Colaba', bhk: 4, area: 2320,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 14, floor: 12, facing: 'Sea View', priceCr: 16.8, brokeragePct: 2, ocReady: true,
+          reraId: 'P51900005112', mandateExpiry: '2027-07-01', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_ghatkopar_1', transactionType: 'buy', title: 'Pant Nagar Atrium 3BHK', location: 'Ghatkopar East', bhk: 3, area: 1260,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 4, floor: 18, facing: 'East', priceCr: 3.9, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800009001', mandateExpiry: '2027-10-12', cobrokePct: 0.5, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_mulund_1', transactionType: 'buy', title: 'Nahur West Greens 3BHK (UC)', location: 'Mulund West', bhk: 3, area: 1380,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 1, floor: 21, facing: 'North', priceCr: 3.45, brokeragePct: 2, ocReady: false,
+          reraId: 'P51800009340', mandateExpiry: '2027-12-15', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_chembur_1', transactionType: 'buy', title: 'Golf Club Enclave 3BHK', location: 'Chembur', bhk: 3, area: 1440,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 5, floor: 16, facing: 'Garden', priceCr: 4.4, brokeragePct: 2, ocReady: true,
+          reraId: 'P51800009677', mandateExpiry: '2027-09-20', cobrokePct: 1, parking: 2,
+          photos: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
           id: 'lst_rent_1', transactionType: 'rent', title: 'Carter Road Sea-Deck 3BHK (Rental)', location: 'Bandra West', bhk: 3, area: 1380,
           isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
           age: 5, floor: 11, facing: 'Sea View', priceCr: 0, monthlyRent: 285000, depositMonths: 4, leaseTermMonths: 11, furnishing: 'Semi-Furnished',
           brokeragePct: 1, ocReady: true, parking: 2,
           photos: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_rent_andheri_e', transactionType: 'rent', title: 'SEEPZ Axis 2BHK (Rental)', location: 'Andheri East', bhk: 2, area: 940,
+          isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit', combinedCarpetArea: 0,
+          age: 3, floor: 9, facing: 'East', priceCr: 0, monthlyRent: 95000, depositMonths: 3, leaseTermMonths: 11, furnishing: 'Fully Furnished',
+          brokeragePct: 1, ocReady: true, parking: 1,
+          photos: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=75'], status: 'active'
+        },
+        {
+          id: 'lst_rent_jodi_1', transactionType: 'rent', title: 'Worli Crest Jodi 3+3 BHK (Rental)', location: 'Worli', bhk: 6, area: 3300,
+          isJodi: true, jodiConfig: '3+3 BHK', jodiStatus: 'Combined', combinedCarpetArea: 3300,
+          age: 4, floor: 22, facing: 'East', priceCr: 0, monthlyRent: 620000, depositMonths: 6, leaseTermMonths: 24, furnishing: 'Fully Furnished',
+          brokeragePct: 1, ocReady: true, parking: 4,
+          photos: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=75'], status: 'active'
         }
       ],
-      submissions: [], inquiries: [],
+      submissions: [
+        {
+          id: 'sub_1', transactionType: 'buy', title: 'Juhu Beach Jodi 4+4 BHK Submission', location: 'Juhu',
+          bhk: 8, area: 4600, floor: 20, age: 2, isJodi: true, jodiConfig: '4+4 BHK', jodiStatus: 'Adjacent – Convertible',
+          priceCr: 34.0, facing: 'Sea View', ocReady: true, status: 'pending'
+        },
+        {
+          id: 'sub_2', transactionType: 'buy', title: 'Andheri West Veera Desai 3BHK Submission', location: 'Andheri West',
+          bhk: 3, area: 1410, floor: 14, age: 5, isJodi: false, jodiConfig: '', jodiStatus: 'Single Unit',
+          priceCr: 5.75, facing: 'East', ocReady: true, status: 'pending'
+        },
+        {
+          id: 'sub_3', transactionType: 'buy', title: 'Andheri East Marol Jodi 2+2 BHK Submission', location: 'Andheri East',
+          bhk: 4, area: 1960, floor: 12, age: 3, isJodi: true, jodiConfig: '2+2 BHK', jodiStatus: 'Combined',
+          priceCr: 6.4, facing: 'North', ocReady: false, status: 'pending'
+        }
+      ],
+      inquiries: [
+        {
+          id: 'inq_1', listingId: 'lst_jodi_1', buyerName: 'Meera Nair', type: 'Private Viewing',
+          phone: '+91 98204 11223', note: 'Interested in combined Jodi floor plan & OC certificate.', createdAt: '2027-01-01T10:15:00.000Z'
+        },
+        {
+          id: 'inq_2', listingId: 'lst_andheri_w_1', buyerName: 'Siddharth Kulkarni', type: 'Floor Plan & RERA Pack',
+          phone: '+91 98209 44120', note: 'Checking Lokhandwala parking count & society NOC.', createdAt: '2027-01-01T11:05:00.000Z'
+        }
+      ],
       customers: [
         {
-          id: 'c1', name: 'Aarav Mehta', phone: '+91 98201 55410', email: 'aarav.mehta@example.com',
+          id: 'c1', name: 'Aarav Mehta (Open to Jodi · Resident)', phone: '+91 98201 55410', email: 'aarav.mehta@example.com',
           budgetCr: 25.0, minBhk: 3, minCarpet: 1200, ocOnly: true,
           jodiPreference: 'Open to Jodi', jodiPreferredConfigs: ['2+2 BHK', '3+3 BHK'], jodiRequireCombined: false,
-          locations: ['Bandra West', 'Worli'], facings: ['Sea View', 'East'],
-          notes: 'Open to single or Jodi mandates.', intent: 'buy', maxMonthlyRent: 250000, nationality: 'India Resident', chequePct: 80, cashPct: 20, loanPlanning: 'Yes'
+          locations: ['Bandra West', 'Worli', 'Andheri West'], facings: ['Sea View', 'East'],
+          notes: 'Open to single or Jodi mandates; prefers Ready OC.', intent: 'buy', maxMonthlyRent: 350000,
+          nationality: 'India Resident', chequePct: 80, cashPct: 20, loanPlanning: 'Yes'
+        },
+        {
+          id: 'c2', name: 'Meera Nair (Jodi Only · Combined · NRI)', phone: '+91 98190 77812', email: 'meera.nair@example.com',
+          budgetCr: 30.0, minBhk: 5, minCarpet: 2600, ocOnly: true,
+          jodiPreference: 'Jodi Only', jodiPreferredConfigs: ['3+3 BHK', '2+3 BHK'], jodiRequireCombined: true,
+          locations: ['Worli', 'Powai', 'Bandra West', 'Andheri West'], facings: ['Sea View', 'Garden'],
+          notes: 'Requires pre-combined Jodi with home loan eligibility.', intent: 'buy', maxMonthlyRent: 650000,
+          nationality: 'NRI', chequePct: 90, cashPct: 10, loanPlanning: 'Yes'
+        },
+        {
+          id: 'c3', name: 'Rohan Deshmukh (Exclude Jodi · UC OK · OCI)', phone: '+91 98211 33409', email: 'rohan.d@example.com',
+          budgetCr: 16.0, minBhk: 3, minCarpet: 1400, ocOnly: false,
+          jodiPreference: 'Exclude Jodi', jodiPreferredConfigs: [], jodiRequireCombined: false,
+          locations: ['Juhu', 'Lower Parel', 'Bandra West', 'Andheri East'], facings: ['North', 'West'],
+          notes: 'Single-unit buyer open to under-construction RERA mandates.', intent: 'buy', maxMonthlyRent: 300000,
+          nationality: 'OCI', chequePct: 100, cashPct: 0, loanPlanning: 'No'
+        },
+        {
+          id: 'c4', name: 'Ananya Kapoor (Tenant · Jodi Rental)', phone: '+91 98330 66219', email: 'ananya.k@example.com',
+          budgetCr: 12.0, minBhk: 3, minCarpet: 1200, ocOnly: true,
+          jodiPreference: 'Open to Jodi', jodiPreferredConfigs: ['3+3 BHK'], jodiRequireCombined: true,
+          locations: ['Worli', 'Bandra West', 'Andheri East'], facings: ['East', 'Sea View'],
+          notes: 'Corporate lease preference; checking both 3BHK and Jodi rentals.', intent: 'rent', maxMonthlyRent: 650000,
+          nationality: 'India Resident', chequePct: 100, cashPct: 0, loanPlanning: 'Undecided'
+        },
+        {
+          id: 'c5', name: 'Siddharth Kulkarni (Western Suburbs · Foreign National)', phone: '+91 98209 44120', email: 'siddharth.k@example.com',
+          budgetCr: 8.5, minBhk: 3, minCarpet: 1250, ocOnly: true,
+          jodiPreference: 'Exclude Jodi', jodiPreferredConfigs: [], jodiRequireCombined: false,
+          locations: ['Andheri West', 'Andheri East', 'Goregaon East', 'Borivali West'], facings: ['East', 'Garden'],
+          notes: 'Looking for OC-ready suburban family homes near metro lines.', intent: 'buy', maxMonthlyRent: 150000,
+          nationality: 'Foreign National', chequePct: 100, cashPct: 0, loanPlanning: 'No'
+        },
+        {
+          id: 'c6', name: 'Neha Joshi (Central & Harbour · PIO)', phone: '+91 98198 22314', email: 'neha.joshi@example.com',
+          budgetCr: 6.5, minBhk: 2, minCarpet: 900, ocOnly: false,
+          jodiPreference: 'Open to Jodi', jodiPreferredConfigs: ['2+2 BHK'], jodiRequireCombined: false,
+          locations: ['Powai', 'Ghatkopar East', 'Mulund West', 'Chembur', 'Malad West'], facings: ['North', 'East'],
+          notes: 'Flexible on UC vs OC; prefers strong transit connectivity.', intent: 'buy', maxMonthlyRent: 120000,
+          nationality: 'PIO', chequePct: 75, cashPct: 25, loanPlanning: 'Undecided'
         }
       ],
       auditLog: []
@@ -770,7 +1009,12 @@
                 <button class="chip ${clientIntent==='rent'?'active':''}" onclick="clientIntent='rent';render()">Rent</button>
               </div>
             </div>
-            <button data-testid="save-profile-btn" onclick="saveBuyerProfile()">Save Profile &amp; Sync</button>
+            <div class="row">
+              <select aria-label="Switch Sample Buyer Profile" style="max-width:290px;" onchange="navigate('#/client/' + this.value)">
+                ${state.customers.map(c => `<option value="${esc(c.id)}" ${c.id===cust.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+              </select>
+              <button data-testid="save-profile-btn" onclick="saveBuyerProfile()">Save Profile &amp; Sync</button>
+            </div>
           </div>
           <div class="grid-2" style="margin-bottom:12px;">
             <div><label>Buyer Name</label><input id="prefName" data-testid="pref-name" value="${esc(cust.name || '')}" /></div>
